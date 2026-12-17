@@ -11,17 +11,19 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Slow Pour">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <title>Slow Pour</title>
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://slow-pour-black.vercel.app/">
 <meta property="og:title" content="Slow Pour">
 <meta property="og:description" content="A two-minute pour-over ritual. Weigh, grind, bloom, pour and breathe.">
-<meta property="og:image" content="/og.png">
+<meta property="og:image" content="https://slow-pour-black.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="/og.png">
+<meta name="twitter:image" content="https://slow-pour-black.vercel.app/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Patrick+Hand&family=Patrick+Hand+SC&display=swap" rel="stylesheet">

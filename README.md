@@ -12,7 +12,8 @@ This folder is the standalone version of the app, ready for Vercel. Once it's de
 | `manifest.webmanifest` | App name, colours and icons for "Add to Home Screen" |
 | `sw.js` | Service worker that caches the app so it works offline |
 | `vercel.json` | Headers so the service worker always updates |
-| `icons/` | App icons: 192, 512, maskable 512, Apple touch icon and favicon |
+| `favicon.ico`, `favicon-32.png` | Tab icon (the tab icon is also built into `index.html`) |
+| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` | Home-screen icons |
 | `og.png` | The preview image shown when the link is shared (1200 × 630) |
 
 There's no build step and no dependencies. It's a static site.
@@ -20,7 +21,7 @@ There's no build step and no dependencies. It's a static site.
 ## Deploy with GitHub and Vercel
 
 1. Create a new GitHub repository, for example `slow-pour`.
-2. Upload the contents of this folder to the root of the repo, so `index.html` sits at the top level.
+2. Upload every file in this folder to the root of the repo, so `index.html` sits at the top level. There are no subfolders.
 3. In Vercel, choose **Add New → Project**, import the repo, and keep these settings:
    - Framework preset: **Other**
    - Build command: leave empty
@@ -34,12 +35,7 @@ There's no build step and no dependencies. It's a static site.
 
 ## Link preview
 
-`index.html` points to the preview image as `/og.png`. Some apps (LINE, Facebook, Slack) only show the image when it's a full web address. After deploying, change the two image tags in `index.html` to your real address, for example:
-
-```html
-<meta property="og:image" content="https://slow-pour.vercel.app/og.png">
-<meta name="twitter:image" content="https://slow-pour.vercel.app/og.png">
-```
+The preview image tags already point to `https://slow-pour-black.vercel.app/og.png`. If you move to another domain, update the `og:image`, `twitter:image` and `og:url` lines in `index.html`.
 
 ## Good to know
 

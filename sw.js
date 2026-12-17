@@ -1,7 +1,7 @@
 // Slow Pour service worker: works offline after the first visit.
 // Pages come from the network first (so updates show up), everything else from the cache first.
-const VERSION = 'slow-pour-v8';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/icons/favicon-32.png', '/og.png'];
+const VERSION = 'slow-pour-v9';
+const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/favicon-32.png', '/favicon.ico', '/og.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
