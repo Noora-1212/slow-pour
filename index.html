@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A two-minute pour-over ritual: weigh, grind, bloom, pour and breathe, then leave a cup on your shelf.">
+<meta name="theme-color" content="#f8f5ef">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Slow Pour">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<title>Slow Pour</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Slow Pour">
+<meta property="og:description" content="A two-minute pour-over ritual. Weigh, grind, bloom, pour and breathe.">
+<meta property="og:image" content="/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Patrick+Hand&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, tender, unhurried. A morning ritual, not a game.
+   IDEA: a printed coffee picture-book: gouache and riso illustrations that move when you touch them.
+   PICTURE: grainy gouache brew station: scratchy dark dripper, streaky steel kettle, aqua glass, pale-blue water.
+   COLOUR and TYPE: warm white paper, dusty blue and indigo, coffee brown, a little peach; Patrick Hand SC + Figtree.
+   LAYOUT: stage beside the panel on wide screens; stage over controls on phones. */
+:root{color-scheme:light;
+--bg:#f8f5ef;--card:#fffdf8;--ink:#1f2b3a;
+--muted:#687487;--rule:#e1ddd4;
+--accent:#2c5687;--on-accent:#fffdf8;
+--sheet:transparent;--green:#2f4a3c;--peach:#f1b88c;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light!important}
+html,body{background-color:#f8f5ef}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0;border:0}
+body{margin:0;background:var(--grain) 0 0/220px 220px,var(--bg);background-blend-mode:soft-light;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.top{display:flex;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top)) max(4vw,16px,env(safe-area-inset-right)) 14px max(4vw,16px,env(safe-area-inset-left));max-width:1180px;margin:0 auto}
+.brand{background:none;border:0;padding:4px 4px 4px 0;color:var(--ink);display:flex;align-items:center;min-height:44px;border-radius:10px}
+.brand .logo{width:150px;height:40px;display:block;overflow:visible}
+.brand .mug{transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.brand:hover .mug,.brand:focus-visible .mug{transform:rotate(-7deg)}.brand:active .mug{transform:rotate(-7deg) scale(.94)}
+.brand .lsteam{animation:lsteam 3s ease-in-out infinite}@keyframes lsteam{0%,100%{opacity:.35;transform:translateY(1px)}50%{opacity:1;transform:translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){.brand .mug{transition:none}.brand .lsteam{animation:none}}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.clock{font:20px 'Patrick Hand',cursive;font-variant-numeric:tabular-nums;color:var(--muted);margin-right:4px}
+.icon{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--rule);background:var(--card);display:grid;place-items:center;padding:0}
+.icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px) max(40px,env(safe-area-inset-bottom))}
+.screen{display:none}
+.screen.on{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:calc(100dvh - 80px);padding-bottom:24px}
+.screen.one.on{grid-template-columns:minmax(0,1fr);align-items:start;justify-items:center}
+.stage{background:var(--sheet);border-radius:28px}
+.stage svg#station{width:100%;height:auto;max-height:74vh;display:block;margin:auto}
+#station.grab{touch-action:none;cursor:grab}
+h1{font:clamp(36px,4.8vw,52px)/1.02 'Patrick Hand SC',cursive;margin:0 0 12px;text-wrap:balance;letter-spacing:.01em}
+h1 .ap{display:inline-block;transform:translateY(.22em)}
+h2{font:28px/1.1 'Patrick Hand SC',cursive;margin:0}
+.lede{color:var(--muted);max-width:44ch;margin:0 0 22px;font-size:17px}
+.small{font-size:13px;color:var(--muted)}
+.steps{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:0 0 14px;font:17px 'Patrick Hand',cursive;color:var(--muted)}
+.steps li{display:flex;align-items:center;gap:6px}
+.steps li::before{content:"";width:9px;height:9px;border-radius:50% 45% 55% 50%;border:1.5px solid currentColor}
+.steps li.done::before{background:currentColor}
+.steps li.cur{color:var(--accent)}.steps li.cur::before{background:var(--accent);border-color:var(--accent)}
+.hold{position:relative;overflow:hidden;width:100%;min-height:68px;border-radius:999px;border:0;background:var(--accent);color:var(--on-accent);font:24px 'Patrick Hand SC',cursive;letter-spacing:.03em;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .15s ease,opacity .2s}
+.hold::after{content:"";position:absolute;inset:0;background:var(--grain) 0 0/160px 160px;mix-blend-mode:overlay;opacity:.7;pointer-events:none}
+.hold span{position:relative;z-index:1}
+.hold.on{transform:scale(.97)}.hold:disabled{opacity:.3;cursor:default}
+.meter{height:6px;border-radius:6px;background:var(--rule);margin:14px 0 0;overflow:hidden}
+.meter i{display:block;height:100%;width:var(--p,0%);background:var(--accent);border-radius:6px}
+.note{min-height:3.2em;margin:14px 0 6px;font:21px/1.35 'Patrick Hand',cursive}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:8px}
+.btn{min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:21px 'Patrick Hand SC',cursive;letter-spacing:.03em;margin-left:auto}
+.btn:disabled{opacity:.3;cursor:default}
+.link{background:none;border:0;min-height:44px;padding:0 4px;color:var(--accent);font:19px 'Patrick Hand',cursive;text-decoration:underline;text-underline-offset:3px}
+.seg{display:inline-flex;border:1.5px solid var(--rule);border-radius:999px;padding:3px;background:var(--card);margin-bottom:14px}
+.seg button{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:none;font:19px 'Patrick Hand',cursive}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.breath{display:flex;align-items:center;gap:20px;margin:4px 0 8px}
+.ring{width:104px;height:104px;flex:none;border-radius:52% 48% 50% 50%;border:2px solid var(--accent);display:grid;place-items:center}
+.ring span{width:88px;height:88px;border-radius:50%;background:#9fb6d6;opacity:.45;transform:scale(var(--s,.55))}
+.breath p{margin:0}.breath .bt{font:30px 'Patrick Hand SC',cursive}
+/* beans */
+.bags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,26px);padding:clamp(16px,3vw,34px)}
+.bagb{background:none;border:0;padding:4px 0;text-align:center;transition:transform .35s cubic-bezier(.23,1,.32,1)}
+.bagb svg{width:100%;max-width:150px;height:auto;display:block;margin:0 auto 4px}
+.bagb span{display:block;font:22px/1.1 'Patrick Hand SC',cursive;color:#1f2b3a}.bagb small{display:block;color:#687487;font:16px/1.2 'Patrick Hand',cursive}
+.bagb.on{transform:translateY(-10px) rotate(-2.5deg)}
+.info{background:var(--card);border:1.5px solid var(--rule);border-radius:16px;padding:18px 20px;margin:0 0 18px}
+.info .hint{margin:0;color:var(--muted);font:19px 'Patrick Hand',cursive}.info .reg{margin:2px 0 12px;color:var(--muted)}
+.info dl{margin:0;display:grid;gap:8px}.info dl div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px}
+.info dt{color:var(--muted);font-size:14px}.info dd{margin:0;font-weight:500}
+.recipe{margin:0 0 20px;font:19px 'Patrick Hand',cursive}
+/* reflect: a lined recipe card */
+.card{width:min(640px,100%);background:#fffdf8;color:#2f4a3c;border-radius:4px;padding:30px clamp(20px,5vw,48px) 28px clamp(40px,8vw,72px);margin-top:clamp(8px,4vh,40px);position:relative;
+background-image:linear-gradient(90deg,transparent calc(clamp(28px,6vw,52px) - 2px),#2f4a3c calc(clamp(28px,6vw,52px) - 2px),#2f4a3c clamp(28px,6vw,52px),transparent clamp(28px,6vw,52px)),repeating-linear-gradient(transparent 0 33px,#9fb0a5 33px 34.5px);box-shadow:0 14px 30px -18px rgba(31,43,58,.4)}
+.card .stars{position:absolute;right:22px;top:10px;width:84px;height:46px}
+.r-date{margin:0 0 4px;font:19px/34px 'Patrick Hand',cursive}
+.card blockquote{margin:0 0 4px;font:clamp(26px,3.6vw,34px)/34px 'Patrick Hand SC',cursive;color:#1f2b3a;text-wrap:balance}
+.r-meta{font:18px/34px 'Patrick Hand',cursive;margin:0 0 14px}
+.card .seg{background:#fffdf8;border-color:#cfd8d2}.card .seg button{color:#2f4a3c}.card .seg button.on{background:#2f4a3c;color:#fffdf8}
+.r-back{margin:0 0 10px;font:19px/34px 'Patrick Hand',cursive;color:#2c5687}.r-back b{font-weight:400;color:#1f2b3a}
+.prow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.card .swap{color:#2c5687;font-size:17px;margin-bottom:14px}
+.card label{display:block;font:20px/34px 'Patrick Hand',cursive;margin:0}
+textarea{width:100%;font:22px/34px 'Patrick Hand',cursive;color:#1f2b3a;background:transparent;border:0;resize:none;padding:0 2px}
+textarea:focus{outline:2px dashed #9fb6d6;outline-offset:2px}
+.card .small{color:#5d6f63}.card .btn{background:#2c5687;color:#fffdf8}
+/* shelf */
+.shelf-card{background:#fbf8f2;color:#1f2b3a;border-radius:20px;padding:14px clamp(10px,3vw,26px) 6px;margin:10px 0 8px;box-shadow:0 14px 30px -22px rgba(31,43,58,.45)}
+.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.shead h2{color:#1f2b3a}
+.shead .icon{background:#fffdf8;border-color:#e3ddd0;color:#1f2b3a}.shead .icon:disabled{opacity:.3}
+.srow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;align-items:end;padding:0 4px;min-height:64px}
+.srow.fut{min-height:22px}.srow.fut .slot{height:22px}
+.slot{display:flex;justify-content:center;align-items:end;height:64px}
+.cupb{background:none;border:0;padding:0;width:100%;max-width:54px;min-height:44px;display:block}
+.cupb svg{width:100%;height:auto;display:block;overflow:visible}
+.cupb.drop{animation:drop .8s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{transform:translateY(-46px) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+.cupb .ct{position:absolute}
+.spot{width:60%;max-width:30px;height:7px;border-radius:50%;border:1.5px dashed #cdbfa6;margin-bottom:1px}
+.plank{height:11px;margin:0 -4px;border-radius:3px;background:var(--grain) 0 0/120px 120px,#d9bd94;box-shadow:0 4px 0 -1px #bf9f72}
+.snum{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:4px 4px 12px;font:15px/1 'Patrick Hand',cursive;color:#a49a88;text-align:center}
+.snum .tdy{color:#2c5687;text-decoration:underline;text-underline-offset:3px}
+.snum .has{color:#1f2b3a}
+.shint{margin:0 0 8px;font:17px 'Patrick Hand',cursive;color:#7a8b80;text-align:center}
+.jc.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 3px #9fb6d6}100%{box-shadow:0 10px 24px -18px rgba(31,43,58,.45)}}
+@media(prefers-reduced-motion:reduce){.cupb.drop,.jc.flash{animation:none}}
+/* journal actions, dialogs, hints */
+.jc{position:relative}
+.more{position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:#7a8b80;display:grid;place-items:center;padding:0}
+.more svg{width:22px;height:22px;fill:currentColor}.more[aria-expanded=true]{background:#eef0ea;color:#2f4a3c}
+.jacts{display:flex;gap:10px;margin:6px 0 2px}.jacts[hidden]{display:none}
+.jbtn{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #cfd8d2;background:#fffdf8;color:#2f4a3c;font:18px 'Patrick Hand',cursive}
+.jbtn.del{color:#b4432b;border-color:#ecc9bf}.jbtn.pri{background:#2c5687;border-color:#2c5687;color:#fffdf8}
+.jedit textarea{border-bottom:1.5px dashed #7a8b80;margin:4px 0 6px;font-size:20px;line-height:30px}
+.veil{position:fixed;inset:0;z-index:20;background:rgba(31,43,58,.38);display:grid;place-items:center;padding:20px}
+.veil[hidden]{display:none}
+.dlg{width:min(380px,100%);background:#fffdf8;color:#1f2b3a;border-radius:20px;padding:24px 22px 18px;box-shadow:0 24px 50px -20px rgba(31,43,58,.5);text-align:center}
+.dlg h2{color:#1f2b3a;margin-bottom:6px}.dlg p{margin:0 0 18px;color:#5d6f63;font:19px/1.35 'Patrick Hand',cursive}
+.dlg .row{justify-content:center}.dlg .btn{margin:0;background:#2c5687;color:#fffdf8}.dlg .btn.danger{background:#b4432b}
+.dlg svg.cupico{width:64px;height:auto;margin:0 auto 6px;display:block}
+#holdWrap{position:relative}
+.ghost{position:absolute;left:50%;top:34px;width:46px;height:46px;margin-left:-23px;pointer-events:none;z-index:2;animation:press 1.6s ease-in-out infinite}
+.ghost::before{content:"";position:absolute;left:4px;top:-4px;width:22px;height:22px;border-radius:50%;border:2px solid #fffdf8;opacity:0;animation:ring 1.6s ease-out infinite}
+@keyframes press{0%,100%{transform:translate(18px,14px)}35%,65%{transform:translate(0,0) scale(.94)}}
+@keyframes ring{30%{opacity:0;transform:scale(.4)}45%{opacity:.9}90%{opacity:0;transform:scale(1.6)}}
+.ghost svg{width:100%;height:100%;display:block}
+@media(prefers-reduced-motion:reduce){.ghost,.ghost::before{animation:none}}
+/* journal */
+.jtools{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+#jStore{max-width:46ch}
+.jwrap{width:min(720px,100%)}
+.jhead{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:clamp(8px,3vh,28px) 0 8px}
+.jhead h1{margin:0}.jhead p{margin:0;color:var(--muted);flex-basis:100%;font:19px 'Patrick Hand',cursive}
+.jm{font:24px 'Patrick Hand SC',cursive;color:var(--muted);margin:26px 0 10px}
+.jc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;background:#fffdf8;color:#2f4a3c;border-radius:4px;padding:16px 18px;margin-bottom:14px;background-image:repeating-linear-gradient(transparent 0 29px,#d5ddd7 29px 30px);box-shadow:0 10px 24px -18px rgba(31,43,58,.45)}
+.jc.new{outline:2px solid #9fb6d6}
+.jd{text-align:center}.jd b{display:block;font:40px/1 'Patrick Hand SC',cursive;color:#2c5687}.jd span{font:17px 'Patrick Hand',cursive}
+.jt{margin:0;font:19px/30px 'Patrick Hand',cursive}.jc blockquote{margin:0;font:22px/30px 'Patrick Hand SC',cursive;color:#1f2b3a}
+.jx{margin:0;font:20px/30px 'Patrick Hand',cursive}.jx span{color:#7a8b80;margin-right:6px}
+.jc .small{font:16px/30px 'Patrick Hand',cursive;color:#7a8b80;margin:0}
+.empty{background:var(--card);border:1.5px dashed var(--rule);border-radius:16px;padding:32px;text-align:center;color:var(--muted)}
+/* svg bits */
+#falling .fbn{opacity:0}
+#falling.on .fbn{animation:fall .55s linear infinite}
+@keyframes fall{0%{transform:translate(216px,166px);opacity:1}100%{transform:translate(204px,292px);opacity:1}}
+.steam path{fill:#cde8e6;opacity:0;animation:rise 4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.3s}.steam path:nth-child(3){animation-delay:2.6s}
+@keyframes rise{0%{opacity:0;transform:translateY(10px) scaleY(.8)}40%{opacity:.75}100%{opacity:0;transform:translateY(-22px) scaleY(1.1)}}
+@media(max-width:860px){
+ .screen.on{grid-template-columns:minmax(0,1fr);align-items:start;min-height:0;gap:14px}
+ .stage svg#station{max-height:46vh}
+ .lede{margin-bottom:16px}
+}
+@media(max-width:600px){
+ .steps li:not(.cur){font-size:0;gap:0}
+ .bags{gap:6px;padding:10px 4px}
+ .bagb small{display:none}.bagb span{font-size:19px}
+ .jc{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:14px}
+}
+@media(prefers-reduced-motion:reduce){.steam path,#falling.on .fbn{animation:none!important}.steam path{opacity:.5}.bagb,.hold{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+ <button id="brand" class="brand" aria-label="Slow Pour, back to home"><svg class="logo" viewBox="0 0 150 40" aria-hidden="true"><g class="mug" filter="url(#paint)"><path d="M24 15 C31 15 31 28 23 28" fill="none" stroke="#9fb6d6" stroke-width="3.4" stroke-linecap="round"/><path d="M4 11 L25 11 L24 33 Q24 35 21 35 L8 35 Q5 35 5 33 Z" fill="#9fb6d6"/><path d="M10 12 L10.5 34 M15 12 V35 M20 12 L19.6 34 M4.5 20 H25 M4.8 28 H24.6" stroke="#2c5687" stroke-width="1.2"/><ellipse cx="14.5" cy="11" rx="10.5" ry="2.4" fill="#e9eef5"/><ellipse cx="14.5" cy="11.4" rx="8.6" ry="1.7" fill="#5b301b"/></g><path class="lsteam" d="M12 7c-2.5-2.5 2-4 -.6-6.5M17 7c-2.5-2.5 2-4 -.6-6.5" fill="none" stroke="#9fb6d6" stroke-width="1.3" stroke-linecap="round"/><text x="36" y="28" font-family="Patrick Hand SC, cursive" font-size="22" fill="currentColor">slow pour</text></svg></button>
+ <div class="tools">
+  <span id="clock" class="clock" hidden aria-label="Time spent brewing">0:00</span>
+  <button id="snd" class="icon" aria-pressed="true" aria-label="Sound"></button>
+  <button id="jBtn" class="icon" aria-label="Journal"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg></button>
+ </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <!-- gouache: pigment speckle + hand wobble -->
+  <filter id="paint" x="-6%" y="-6%" width="112%" height="112%">
+   <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/>
+   <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.05" result="m"/>
+   <feComposite in="SourceGraphic" in2="m" operator="in" result="g"/>
+   <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="9" result="w"/>
+   <feDisplacementMap in="g" in2="w" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <!-- rust scratches on dark ceramic -->
+  <filter id="rust" x="0" y="0" width="100%" height="100%">
+   <feTurbulence type="fractalNoise" baseFrequency=".85 .035" numOctaves="2" seed="5" result="n"/>
+   <feColorMatrix in="n" type="matrix" values="0 0 0 0 .5  0 0 0 0 .17  0 0 0 0 .1  0 0 0 6 -3.55" result="r"/>
+   <feComposite in="r" in2="SourceGraphic" operator="in" result="rr"/>
+   <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="rr"/></feMerge>
+  </filter>
+  <!-- dry-brush white streaks on steel -->
+  <filter id="brush" x="0" y="0" width="100%" height="100%">
+   <feTurbulence type="fractalNoise" baseFrequency=".02 .7" numOctaves="2" seed="2" result="n"/>
+   <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 5 -2.85" result="r"/>
+   <feComposite in="r" in2="SourceGraphic" operator="in" result="rr"/>
+   <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="rr"/></feMerge>
+  </filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5"/></filter>
+ </defs>
+</svg>
+
+<main>
+<section id="brew" class="screen on">
+ <div class="stage">
+ <svg id="station" viewBox="0 0 400 400" role="img" aria-label="A hand-painted pour-over station">
+  <defs>
+   <clipPath id="cpCarafe"><path d="M158 252 L242 252 L242 260 Q268 276 268 310 L266 336 Q264 348 250 348 L150 348 Q136 348 134 336 L132 310 Q132 276 158 260 Z"/></clipPath>
+   <clipPath id="cpDrawer"><rect x="168" y="292" width="64" height="38" rx="2"/></clipPath>
+   <clipPath id="cpVessel"><path id="vClip" d=""/></clipPath>
+  </defs>
+  <ellipse id="shadow" cx="200" cy="384" rx="140" ry="9" fill="#dcd6cb" filter="url(#paint)"/>
+
+  <g id="gScale" filter="url(#paint)">
+   <rect x="84" y="352" width="232" height="28" rx="7" fill="#9fb6d6"/>
+   <path d="M92 357 H308" stroke="#fffdf8" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+   <rect x="168" y="358" width="64" height="17" rx="3" fill="#1f2b3a"/>
+   <text id="scaleTxt" x="200" y="371" text-anchor="middle" fill="#fffdf8" font-family="Patrick Hand, cursive" font-size="14">0.0 g</text>
+   <circle cx="108" cy="366" r="5" fill="#2c5687"/>
+  </g>
+
+  <g id="gBowl">
+   <g filter="url(#paint)">
+    <g id="bag" transform="translate(262 128) translate(0 -38)">
+     <path d="M-24 0 L24 0 L27 72 Q27 76 23 76 L-23 76 Q-27 76 -27 72 Z" fill="#fffdf8" stroke="#3d6fa3" stroke-width="2"/>
+     <path d="M-24 8 H24 M-24 13 H24" stroke="#3d6fa3" stroke-width="1.5"/>
+     <rect id="bagLabel" x="-15" y="24" width="30" height="24" rx="2" fill="#f1c76a"/>
+     <text x="0" y="64" text-anchor="middle" fill="#3d6fa3" font-family="Patrick Hand, cursive" font-size="11">coffee</text>
+    </g>
+    <ellipse cx="200" cy="298" rx="84" ry="12" fill="#dfe8f3"/>
+   </g>
+   <g id="falling">
+    <g class="fbn"><ellipse rx="5" ry="3.4" fill="#5b301b"/></g>
+    <g class="fbn" style="animation-delay:.18s"><ellipse rx="5" ry="3.4" fill="#5b301b"/></g>
+    <g class="fbn" style="animation-delay:.36s"><ellipse rx="5" ry="3.4" fill="#5b301b"/></g>
+   </g>
+   <g id="pile" filter="url(#paint)"></g>
+   <g filter="url(#paint)">
+    <path d="M116 298 Q200 316 284 298 L266 344 Q264 350 256 350 L144 350 Q136 350 134 344 Z" fill="#9fb6d6"/>
+    <path d="M126 318 Q200 332 274 318 M132 334 Q200 346 268 334" stroke="#fffdf8" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M116 298 Q200 316 284 298" stroke="#2c5687" stroke-width="3" fill="none" stroke-linecap="round"/>
+   </g>
+  </g>
+
+  <g id="gGrind">
+   <g filter="url(#paint)">
+    <ellipse cx="200" cy="110" rx="56" ry="14" fill="none" stroke="#9fb6d6" stroke-width="1.6" stroke-dasharray="4 6"/>
+    <rect x="150" y="250" width="100" height="100" rx="3" fill="#fffdf8" stroke="#3d6fa3" stroke-width="2.4"/>
+    <rect x="150" y="250" width="100" height="18" fill="#2c5687"/>
+    <rect x="168" y="292" width="64" height="38" rx="2" fill="#e9eef5"/>
+   </g>
+   <g clip-path="url(#cpDrawer)" filter="url(#paint)"><path id="grounds" d="" fill="#4a2817"/><g id="gSpecks" fill="#8a5a33"></g><g id="gParts" fill="#4a2817"><circle r="0"/><circle r="0"/><circle r="0"/><circle r="0"/></g></g>
+   <g filter="url(#paint)">
+    <rect x="168" y="292" width="64" height="38" rx="2" fill="none" stroke="#3d6fa3" stroke-width="2.2"/>
+    <circle cx="200" cy="311" r="3.5" fill="#2c5687"/>
+    <rect x="178" y="228" width="44" height="22" fill="#fffdf8" stroke="#3d6fa3" stroke-width="2.2"/>
+    <path d="M146 150 L254 150 L234 228 L166 228 Z" fill="#fffdf8" stroke="#3d6fa3" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M160 152 L172 226 M174 152 L182 226 M188 152 L192 226 M200 152 V226 M212 152 L208 226 M226 152 L218 226 M240 152 L228 226" stroke="#3d6fa3" stroke-width="1.6"/>
+    <ellipse cx="200" cy="150" rx="54" ry="9" fill="#e9eef5" stroke="#3d6fa3" stroke-width="2.2"/>
+    <ellipse id="hop" cx="200" cy="151" rx="0" ry="0" fill="#3a2013"/><g id="hopBeans"></g><g id="loadBeans"></g>
+    <rect x="196" y="112" width="8" height="38" fill="#2c5687"/>
+    <line id="crankL" x1="200" y1="110" x2="256" y2="110" stroke="#2c5687" stroke-width="5" stroke-linecap="round"/>
+    <circle id="knob" cx="256" cy="110" r="10" fill="#1f2b3a"/>
+    <circle cx="200" cy="110" r="6" fill="#1f2b3a"/>
+   </g>
+   <g id="grindHint" style="display:none" pointer-events="none">
+    <ellipse cx="200" cy="215" rx="98" ry="98" fill="none" stroke="#2c5687" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" opacity=".55"/>
+    <g><g transform="scale(1.5) translate(-12 -4)"><path d="M9 11.5V5.2a1.6 1.6 0 0 1 3.2 0V10m0-.6a1.6 1.6 0 0 1 3.2 0V11m0-.4a1.6 1.6 0 0 1 3.2 0V14c0 4.3-2.6 7.2-6.3 7.2-3 0-4.4-1.6-6-4.2L4.4 14a1.6 1.6 0 0 1 2.6-1.8L9 14.4" fill="#fffdf8" stroke="#1f2b3a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><animateMotion dur="3s" repeatCount="indefinite" path="M298 215 A98 98 0 1 1 297.9 214.6"/></g>
+   </g>
+  </g>
+
+  <g id="gBrew">
+   <g filter="url(#paint)">
+    <path d="M244 268 C292 266 292 330 250 334" stroke="#bcdcda" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M158 252 L242 252 L242 260 Q268 276 268 310 L266 336 Q264 348 250 348 L150 348 Q136 348 134 336 L132 310 Q132 276 158 260 Z" fill="#cde8e6"/>
+   </g>
+   <g clip-path="url(#cpCarafe)" filter="url(#paint)">
+    <rect id="coffee" x="128" y="348" width="144" height="0" fill="#5b301b"/>
+    <g id="ice"><rect x="160" y="318" width="24" height="22" rx="4" fill="#f4fbfb" opacity=".8" transform="rotate(-8 172 329)"/><rect x="204" y="320" width="24" height="22" rx="4" fill="#f4fbfb" opacity=".8" transform="rotate(10 216 331)"/><rect x="184" y="298" width="22" height="20" rx="4" fill="#f4fbfb" opacity=".8"/></g>
+    <path id="cStream" d="" stroke="#5b301b" stroke-width="3" fill="none" stroke-linecap="round"/><g id="cDrops" fill="#5b301b"></g>
+    <path d="M146 290 L144 326" stroke="#fffdf8" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+   </g>
+   <g filter="url(#paint)">
+    <ellipse cx="200" cy="248" rx="78" ry="13" fill="#bcdcda"/>
+    <ellipse cx="200" cy="245" rx="68" ry="8.5" fill="#dcefed"/>
+    <path d="M128 164 L176 234 Q200 243 224 234 L272 164 Z" fill="#f7f2e7" stroke="#ddd3bf" stroke-width="1.6"/>
+    <path d="M142 167 L180 232 M160 169 L188 236 M179 170 L195 238 M200 171 V239 M221 170 L205 238 M240 169 L212 236 M258 167 L220 232" stroke="#6fb6c9" stroke-width="1.3" opacity=".75"/>
+    <path d="M116 166 L172 238 Q200 250 228 238 L284 166 Z" fill="#9fd0cc" opacity=".42"/>
+    <path d="M116 166 L172 238 Q200 250 228 238 L284 166" fill="none" stroke="#86c1bd" stroke-width="2.4"/>
+    <path d="M132 184 Q146 200 158 212 M150 198 Q168 220 178 238 M182 204 Q196 222 202 244 M214 204 Q222 220 224 238 M240 196 Q250 208 254 212" stroke="#fffdf8" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
+    <path d="M126 178 L158 222" stroke="#fffdf8" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    <ellipse cx="200" cy="166" rx="84" ry="20" fill="#d7ecea" opacity=".85"/>
+    <ellipse cx="200" cy="166" rx="84" ry="20" fill="none" stroke="#86c1bd" stroke-width="2.4"/>
+    <path id="paper" d="" fill="#fffdf8"/>
+    <g id="pleats" stroke="#6fb6c9" stroke-width="1.4" stroke-linecap="round"></g>
+    <ellipse id="bed" cx="200" cy="170" rx="46" ry="10" fill="#4a2817"/>
+    <ellipse id="crema" cx="202" cy="170" rx="0" ry="0" fill="#d7b36d"/>
+    <g id="bubbles" fill="none" stroke="#7a4b23" stroke-width="1" opacity="0"><circle cx="190" cy="168" r="2"/><circle cx="198" cy="172" r="1.5"/><circle cx="206" cy="167" r="2.4"/><circle cx="214" cy="171" r="1.6"/><circle cx="194" cy="174" r="1.3"/><circle cx="210" cy="174" r="2"/><circle cx="184" cy="171" r="1.4"/></g>
+    <ellipse id="pool" cx="201" cy="170" rx="0" ry="0" fill="#a26a39" opacity=".9"/>
+    <path id="sheen" d="" stroke="#fffdf8" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>
+   </g>
+   <g id="stream" stroke-linecap="round">
+    <path id="streamA" d="" fill="#9ccbea" opacity=".92"/>
+    <path id="streamB" d="" fill="none" stroke="#fffdf8" stroke-width="1.3" opacity=".9"/>
+    <path id="streamC" d="" fill="none" stroke="#4f8fc2" stroke-width="1"/>
+    <g id="wdrops" fill="#9ccbea"><circle r="0"/><circle r="0"/><circle r="0"/></g>
+    <g id="splash" opacity="0"><ellipse id="ripple" rx="8" ry="1.8" fill="none" stroke="#9ccbea" stroke-width="1.4"/><g fill="#b9dcf0"><circle r="1.5"/><circle r="1.2"/><circle r="1.1"/><circle r="1.3"/></g></g>
+   </g>
+  </g>
+
+  <g id="kettle">
+   <g filter="url(#paint)">
+    <path d="M258 116 C230 124 238 82 212 92" stroke="#aeb2ba" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M336 78 C386 72 390 126 344 124" stroke="#1d1d1f" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <g filter="url(#brush)">
+     <path d="M266 130 Q252 130 254 114 Q256 98 268 90 Q264 78 278 68 Q292 60 306 60 Q320 60 332 68 Q346 78 342 90 Q354 98 354 114 Q356 130 342 130 Z" fill="#b8bcc4"/>
+    </g>
+    <path d="M270 90 Q304 97 340 90 M284 70 Q304 74 326 70 M262 112 Q304 120 348 112" stroke="#fffdf8" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/>
+    <rect x="286" y="56" width="40" height="6" rx="2.5" fill="#d3d6dc"/><rect x="303.5" y="50" width="5" height="7" fill="#1d1d1f"/><path d="M295 52 Q295 39 306 39 Q317 39 317 52 Q306 54 295 52 Z" fill="#1d1d1f"/>
+   </g>
+  </g>
+
+  <g id="gServe" transform="translate(-50 -62) scale(1.25)">
+   <path id="vHandle" d="" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#paint)"/>
+   <path id="vBody" d="" filter="url(#paint)"/>
+   <g id="vLevel" clip-path="url(#cpVessel)" filter="url(#paint)">
+    <rect id="vfill" x="140" y="350" width="120" height="0" fill="#5b301b"/>
+    <g id="vMilk" fill="none" stroke="#f3e6d2" stroke-linecap="round" opacity="0"></g><g id="vIce"><rect x="168" y="316" width="24" height="22" rx="4" fill="#f4fbfb" opacity=".85" transform="rotate(-8 180 327)"/><rect x="204" y="312" width="24" height="22" rx="4" fill="#f4fbfb" opacity=".85" transform="rotate(9 216 323)"/><rect x="184" y="290" width="22" height="20" rx="4" fill="#f4fbfb" opacity=".85"/></g>
+   </g>
+   <g id="vDeco" filter="url(#paint)"></g>
+   <ellipse id="vTop" cx="200" cy="237" rx="45" ry="5.5" fill="#5b301b" opacity="0" filter="url(#paint)"/><ellipse id="vFoam" cx="200" cy="237" rx="0" ry="0" fill="#efe2cc" filter="url(#paint)"/><path id="vSwirl" d="M176 237 C182 231 218 231 222 236 C225 241 204 243 195 240 C188 237 196 232 206 235" fill="none" stroke="#f6ead8" stroke-width="3.6" stroke-linecap="round" opacity="0" filter="url(#paint)"/>
+   <path id="vStream" d="" stroke="#5b301b" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <g id="srv" style="display:none" filter="url(#paint)">
+   <path d="M244 268 C292 266 292 330 250 334" stroke="#bcdcda" stroke-width="9" fill="none" stroke-linecap="round"/>
+   <path d="M158 252 L242 252 L242 260 Q268 276 268 310 L266 336 Q264 348 250 348 L150 348 Q136 348 134 336 L132 310 Q132 276 158 260 Z" fill="#cde8e6"/>
+   <g clip-path="url(#cpCarafe)"><path id="srvCoffee" d="" fill="#5b301b"/></g>
+   <path d="M146 290 L144 326" stroke="#fffdf8" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  </g>
+  <path id="srvStream" d="" stroke="#5b301b" stroke-width="4.5" fill="none" stroke-linecap="round" style="display:none"/>
+  <g id="pitcher" style="display:none" filter="url(#paint)">
+   <path d="M-16 -9 C-29 -9 -29 10 -16 10" stroke="#cfe6e4" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+   <clipPath id="cpPitch"><path d="M-15 -18 L13 -18 L21 -22 L16 -13 L16 14 Q16 18 12 18 L-12 18 Q-16 18 -16 14 Z"/></clipPath>
+   <path d="M-15 -18 L13 -18 L21 -22 L16 -13 L16 14 Q16 18 12 18 L-12 18 Q-16 18 -16 14 Z" fill="#e8f3f2" opacity=".9"/>
+   <g clip-path="url(#cpPitch)"><path id="pMilk" d="" fill="#f7efe2"/></g>
+   <path d="M-15 -18 L13 -18 L21 -22 L16 -13 L16 14 Q16 18 12 18 L-12 18 Q-16 18 -16 14 Z" fill="none" stroke="#6aa9a5" stroke-width="1.6" stroke-linejoin="round"/>
+   <path d="M-11 -12 L-12 10" stroke="#fffdf8" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+  </g>
+  <path id="milkStream" d="" fill="none" stroke="#f7efe2" stroke-width="3.2" stroke-linecap="round" style="display:none"/>
+  <g id="comp" transform="translate(358 384)" filter="url(#paint)"></g>
+  <g id="steam" class="steam" filter="url(#soft)"><path d="M-14 0 C-34 -22 4 -34 -10 -66 C12 -44 18 -22 4 0 Z"/><path d="M4 -2 C-12 -26 24 -38 10 -72 C30 -48 34 -24 18 -2 Z"/><path d="M-26 -4 C-40 -22 -14 -34 -24 -56 C-8 -40 -6 -20 -14 -4 Z"/></g>
+ </svg>
+ </div>
+ <div class="panel">
+  <ol id="steps" class="steps" aria-label="Progress"></ol>
+  <h1 id="bTitle">One slow cup.</h1>
+  <p id="bText" class="lede"></p>
+  <div id="vessels" class="seg" role="group" aria-label="Vessel" hidden>
+   <button data-v="mug">Mug</button><button data-v="glass">Glass</button><button data-v="bottle">Bottle</button>
+  </div>
+  <div id="breath" class="breath" hidden><div class="ring" aria-hidden="true"><span id="ringDot"></span></div><div><p id="breathTxt" class="bt">Breathe in</p><p id="bloomLeft" class="small"></p></div></div>
+  <div id="holdWrap"><button id="hold" class="hold" aria-describedby="bText"><span id="holdTxt">Hold to pour</span></button><span id="ghost" class="ghost" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M9 11.5V5.2a1.6 1.6 0 0 1 3.2 0V10m0-.6a1.6 1.6 0 0 1 3.2 0V11m0-.4a1.6 1.6 0 0 1 3.2 0V14c0 4.3-2.6 7.2-6.3 7.2-3 0-4.4-1.6-6-4.2L4.4 14a1.6 1.6 0 0 1 2.6-1.8L9 14.4" fill="#fffdf8" stroke="#1f2b3a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="meter" id="meterBar" role="progressbar" aria-label="Progress for this step" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="meter"></i></div></div>
+  <p id="note" class="note"></p>
+  <div class="row"><button id="fix" class="link" hidden>Take a few back</button><button id="milkBtn" class="link" hidden>Add milk</button><button id="next" class="btn">Begin</button></div>
+ </div>
+</section>
+
+<section id="beans" class="screen">
+ <div class="stage"><div id="bagGrid" class="bags" role="group" aria-label="Coffee beans"></div></div>
+ <div class="panel">
+  <h1>Pick today<span class="ap">’</span>s beans</h1>
+  <p class="lede">Every bag brews with the same calm recipe. Choose the one that sounds like today.</p>
+  <div id="beanInfo" class="info"><p class="hint">Tap a bag to read its card.</p></div>
+  <div class="seg" role="group" aria-label="Hot or iced"><button data-m="hot" class="on">Hot</button><button data-m="iced">Iced</button></div>
+  <p id="recipe" class="recipe"></p>
+  <div class="row"><button id="start" class="btn" disabled>Start brewing</button></div>
+  <p class="small">Tasting notes are typical of each region, not of a specific roaster.</p>
+ </div>
+</section>
+
+<section id="reflect" class="screen one">
+ <article class="card">
+  <svg class="stars" viewBox="0 0 84 46" aria-hidden="true" fill="none" stroke="#f1b88c" stroke-width="1.8" stroke-linejoin="round"><path d="M14 8l2.6 5.4 5.9.8-4.3 4.1 1 5.8L14 21.4 8.8 24.1l1-5.8L5.5 14.2l5.9-.8z"/><path d="M62 4l2 4.2 4.6.6-3.3 3.2.8 4.5L62 14.4l-4.1 2.1.8-4.5-3.3-3.2 4.6-.6z"/><path d="M72 26l2.2 4.6 5 .7-3.6 3.5.9 5L72 37.4l-4.5 2.4.9-5-3.6-3.5 5-.7z"/></svg>
+  <p id="rDate" class="r-date"></p>
+  <blockquote id="rQuote"></blockquote>
+  <p id="rMeta" class="r-meta"></p>
+  <p id="rBack" class="r-back" hidden></p>
+  <div class="prow"><div id="pSeg" class="seg" role="group" aria-label="What to write"><button data-p="main" class="on" id="pMain">Grateful for</button><button data-p="note">Note to self</button></div><button id="pSwap" class="link swap" type="button">Try another prompt</button></div>
+  <label for="rText" id="rLabel">Today I'm grateful for…</label>
+  <textarea id="rText" rows="2" maxlength="160" placeholder="One line is plenty."></textarea>
+  <div class="row"><span class="small">Writing is optional.</span><button id="save" class="btn">Save to journal</button></div>
+ </article>
+</section>
+
+<section id="journal" class="screen one">
+ <div class="jwrap">
+  <div class="jhead"><h1>Your cups</h1><button id="jNew" class="btn">Make a cup</button><p id="jSum"></p></div>
+  <div class="shelf-card">
+   <div class="shead"><button id="mPrev" class="icon" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="sMonth"></h2><button id="mNext" class="icon" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+   <div id="shelf"></div>
+   <p class="shint">Every brew leaves a cup on the shelf. Tap one to read that day.</p>
+  </div>
+  <div id="jList"></div>
+  <div class="jtools"><button id="jExport" class="jbtn">Export journal</button><button id="jImport" class="jbtn">Import a backup</button><input id="jFile" type="file" accept="application/json,.json" hidden></div>
+  <p id="jMsg" class="small" aria-live="polite"></p>
+  <p id="jStore" class="small"></p>
+ </div>
+</section>
+</main>
+<p id="sr" class="sr" aria-live="polite" aria-atomic="true"></p>
+<div id="pauseVeil" class="veil" hidden role="dialog" aria-modal="true" aria-labelledby="pauseT"><div class="dlg"><svg class="cupico" viewBox="0 0 60 70" aria-hidden="true"><g filter="url(#paint)"><path d="M46 32 C57 32 57 52 44 52" fill="none" stroke="#9fb6d6" stroke-width="5" stroke-linecap="round"/><path d="M13 24 L47 24 L45 62 Q45 66 41 66 L19 66 Q15 66 15 62 Z" fill="#9fb6d6"/><ellipse cx="30" cy="24" rx="17" ry="3.6" fill="#e9eef5"/><ellipse cx="30" cy="24.6" rx="14" ry="2.6" fill="#5b301b"/></g><path d="M27 14c-4-4 3-6-1-10M33 15c-4-4 3-6-1-10" fill="none" stroke="#9fb6d6" stroke-width="1.8" stroke-linecap="round"/></svg><h2 id="pauseT">Paused</h2><p>Your coffee waited for you. Pick up where you left off.</p><div class="row"><button id="resume" class="btn">Continue brewing</button></div></div></div>
+<div id="leaveVeil" class="veil" hidden role="dialog" aria-modal="true" aria-labelledby="leaveT"><div class="dlg"><h2 id="leaveT">Leave this brew?</h2><p>You're in the middle of a cup. Going home will start over next time.</p><div class="row"><button id="leaveNo" class="jbtn">Keep brewing</button><button id="leaveYes" class="btn">Go home</button></div></div></div>
+<div id="delVeil" class="veil" hidden role="dialog" aria-modal="true" aria-labelledby="delT"><div class="dlg"><h2 id="delT">Delete this cup?</h2><p id="delP">Its note and its cup on the shelf will be removed. This can't be undone.</p><div class="row"><button id="delNo" class="jbtn">Keep it</button><button id="delYes" class="btn danger">Delete</button></div></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const NS='http://www.w3.org/2000/svg';
+const f1=n=>n.toFixed(1);
+const mixHex=(a,b,k)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,'0')).join('')};
+
+const BEANS=[
+ {country:'Ethiopia',region:'Yirgacheffe',process:'Washed',roast:'Light',notes:'Jasmine, bergamot, lemon',bag:'#fffdf8',label:'#f1c76a',mc:'#1f2b3a',tc:'#3d6fa3',m:'sun'},
+ {country:'Colombia',region:'Huila',process:'Washed',roast:'Medium',notes:'Red apple, caramel, cocoa',bag:'#dcbf98',label:'#e0775a',mc:'#fffdf8',tc:'#5b301b',m:'hills'},
+ {country:'Kenya',region:'Nyeri',process:'Washed',roast:'Light',notes:'Blackcurrant, grapefruit, cane sugar',bag:'#2c5687',label:'#9fb6d6',mc:'#1f2b3a',tc:'#fffdf8',m:'waves'},
+ {country:'Guatemala',region:'Huehuetenango',process:'Washed',roast:'Medium',notes:'Milk chocolate, plum, almond',bag:'#fffdf8',label:'#8fb59a',mc:'#fffdf8',tc:'#3d6fa3',m:'leaf'},
+ {country:'Thailand',region:'Doi Chang, Chiang Rai',process:'Honey',roast:'Medium',notes:'Brown sugar, peach, black tea',bag:'#cde8e6',label:'#f1b88c',mc:'#5b301b',tc:'#2c5687',m:'dots'},
+ {country:'Brazil',region:'Cerrado Mineiro',process:'Natural',roast:'Medium-dark',notes:'Hazelnut, dark chocolate, molasses',bag:'#9fb6d6',label:'#fffdf8',mc:'#2c5687',tc:'#fffdf8',m:'stripes'}];
+const MOTIF={sun:'<circle cx="50" cy="78" r="8"/><path d="M50 63v-4M50 93v4M35 78h-4M65 78h4M40 68l-3-3M60 68l3-3M40 88l-3 3M60 88l3 3"/>',
+ hills:'<path d="M32 92 L44 70 L52 82 L60 66 L70 92"/>',
+ waves:'<path d="M32 68q4.5-5 9 0t9 0t9 0t9 0M32 79q4.5-5 9 0t9 0t9 0t9 0M32 90q4.5-5 9 0t9 0t9 0t9 0"/>',
+ leaf:'<path d="M50 94C32 82 36 64 50 60C64 64 68 82 50 94ZM50 94V64"/>',
+ dots:[66,78,90].map(y=>[38,50,62].map(x=>`<ellipse cx="${x}" cy="${y}" rx="3.6" ry="2.6"/>`).join('')).join(''),
+ stripes:'<path d="M32 66H68M32 74H68M32 82H68M32 90H68"/>'};
+const QUOTES=['The water didn’t hurry, and the cup still filled.','You were here for every minute of this one.','Slow is just another word for paying attention.','Nothing needed fixing. You only had to pour.','Two minutes, fully yours. That counts.','The best part of the recipe was the waiting.','Steady hands start with a steady breath.','Today has room in it. You just made some.','Whatever comes next can wait one more sip.','You did one thing at a time, and it was enough.'];
+const RECIPE={hot:{dose:15,water:250,stages:[30,140,250]},iced:{dose:18,water:200,ice:100,stages:[36,120,200]}};
+const DOSE=()=>RECIPE[S.mode].dose,BLOOM=()=>RECIPE[S.mode].stages[0];
+// grounds hold about 2x their weight, but take it up gradually, so some bloom water drips through straight away
+const DRAIN=()=>Math.max(0,S.water-Math.min(DOSE()*1.2,S.water*0.55));
+const VES={
+ mug:{top:237,opaque:true,d:'M150 237 L250 237 L245 340 Q244 348 236 348 L164 348 Q156 348 155 340 Z',body:'#9fb6d6',
+  h:'M248 256 L280 258 Q284 258 284 264 L282 308 Q282 314 276 314 L244 318',hs:'#9fb6d6',
+  deco:'<path d="M172 240 L174 346 M193 240 L194 346 M214 240 L213 346 M234 240 L231 346 M152 268 H248 M154 296 H246 M155 322 H245" stroke="#2c5687" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="200" cy="237" rx="50" ry="7" fill="#e9eef5"/>'},
+ glass:{top:200,opaque:false,d:'M160 200 L240 200 L232 346 L168 346 Z',body:'#e3f0ef',h:'',hs:'none',
+  deco:'<path d="M160 200 L240 200 L232 346 L168 346 Z" fill="none" stroke="#3d6fa3" stroke-width="2.2" stroke-linejoin="round"/><path d="M178 206 L182 340 M200 206 V340 M222 206 L218 340" stroke="#fffdf8" stroke-width="2.4" opacity=".75"/><path d="M170 230 Q200 222 230 230" stroke="#3d6fa3" stroke-width="1.6" fill="none"/><ellipse cx="200" cy="200" rx="40" ry="5" fill="none" stroke="#3d6fa3" stroke-width="2"/>'},
+ bottle:{top:150,opaque:false,d:'M180 150 L220 150 L220 176 Q246 190 246 214 L246 342 Q246 350 238 350 L162 350 Q154 350 154 342 L154 214 Q154 190 180 176 Z',body:'#cde8e6',h:'',hs:'none',
+  deco:'<path d="M178 130 H222 V150 H178 Z" fill="#2c5687"/><path d="M184 136 H216" stroke="#9fb6d6" stroke-width="2"/><path d="M154 250 H246 V290 H154 Z" fill="#fffdf8"/><path d="M154 250 H246 M154 290 H246" stroke="#3d6fa3" stroke-width="2"/><text x="200" y="277" text-anchor="middle" fill="#3d6fa3" font-family="Patrick Hand SC, cursive" font-size="18">slow pour</text><path d="M166 214 L164 240" stroke="#fffdf8" stroke-width="3" stroke-linecap="round" opacity=".8"/>'}};
+const TURNS=6;
+const STEP_NAMES=[['beans','Beans'],['weigh','Weigh'],['grind','Grind'],['bloom','Bloom'],['pour','Pour'],['serve','Serve'],['reflect','Reflect']];
+const ICON_ON='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const ICON_OFF='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+
+const S={step:'home',bean:null,mode:'hot',vessel:'mug',grams:0,turns:0,pend:0,q:0,water:0,brewed:0,si:1,fill:0,swell:0,k:-1,t0:0,tEnd:0,bt:0,dt2:0,holding:false,phase:'',done:false,prompt:'grateful',tilt:0,sHead:0,sTail:0,dAcc:0,drops:[],dSnd:0};
+let cur='brew';
+
+/* ---------- sound ---------- */
+let AC=null,master=null,noise=null,pourG=null,soundOn=true;
+try{soundOn=localStorage.getItem('slowpour.sound')!=='0'}catch(e){}
+/* iPhone's silent switch mutes web audio by default. Asking for the 'playback' audio session (Safari 17+),
+   or holding a silent media element open on older iPhones, lets sound follow the volume buttons instead. */
+let unlockEl=null;
+function silentWav(){const sr=8000,n=sr/2,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function mediaUnlock(){if(!soundOn)return;let viaSession=false;
+ try{if(navigator.audioSession){navigator.audioSession.type='playback';viaSession=true}}catch(e){}
+ const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(viaSession||!iOS)return;
+ try{if(!unlockEl){unlockEl=document.createElement('audio');unlockEl.src=silentWav();unlockEl.loop=true;unlockEl.setAttribute('playsinline','')}const pr=unlockEl.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
+function mediaRelease(){try{if(unlockEl)unlockEl.pause()}catch(e){}}
+function audioInit(){
+ mediaUnlock();
+ if(AC){if(AC.state==='suspended')AC.resume().catch(()=>{});return}
+ try{
+  AC=new (window.AudioContext||window.webkitAudioContext)();
+  master=AC.createGain();master.gain.value=soundOn?0.9:0;master.connect(AC.destination);
+  noise=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const bb=AC.createBuffer(1,AC.sampleRate*4,AC.sampleRate),bd=bb.getChannelData(0);let l=0;
+  for(let i=0;i<bd.length;i++){l=(l+0.02*(Math.random()*2-1))/1.02;bd[i]=l*3.5}
+  const amb=AC.createBufferSource();amb.buffer=bb;amb.loop=true;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=480;
+  const ag=AC.createGain();ag.gain.value=0.07;amb.connect(lp).connect(ag).connect(master);amb.start();
+  // pour-over water: a soft low trickle (brown-ish noise, gently wobbling), not a hiss
+  const pb=AC.createBuffer(1,AC.sampleRate*3,AC.sampleRate),pd=pb.getChannelData(0);let pl=0;
+  for(let i=0;i<pd.length;i++){pl=(pl+0.06*(Math.random()*2-1))/1.06;pd[i]=pl*2.6+(Math.random()*2-1)*0.04}
+  const ps=AC.createBufferSource();ps.buffer=pb;ps.loop=true;
+  const lp2=AC.createBiquadFilter();lp2.type='lowpass';lp2.frequency.value=780;lp2.Q.value=0.6;
+  const hp2=AC.createBiquadFilter();hp2.type='highpass';hp2.frequency.value=160;
+  const wob=AC.createGain();wob.gain.value=0.75;const lfo=AC.createOscillator(),lfoG=AC.createGain();lfo.frequency.value=5.3;lfoG.gain.value=0.25;lfo.connect(lfoG).connect(wob.gain);lfo.start();
+  pourG=AC.createGain();pourG.gain.value=0;ps.connect(lp2).connect(hp2).connect(wob).connect(pourG).connect(master);ps.start();
+ }catch(e){AC=null}
+}
+function burst(f,q,dur,vol){if(!AC)return;const t=AC.currentTime,s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();
+ s.buffer=noise;fl.type='bandpass';fl.frequency.value=f;fl.Q.value=q;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+ s.connect(fl).connect(g).connect(master);s.start(t,Math.random()*1.5);s.stop(t+dur+0.05)}
+function tone(f,dur,vol,to){if(!AC)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(f,t);
+ if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.01);
+ g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g).connect(master);o.start(t);o.stop(t+dur+0.05)}
+const sfx={bean:()=>burst(2600+Math.random()*1600,3,0.05,0.28),crunch:()=>{burst(800+Math.random()*700,1.2,0.09,0.4);burst(3200,2,0.03,0.12)},
+ drip:()=>{if(!AC)return;const t=AC.currentTime,f=650+Math.random()*500,o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.9,t+0.05);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.028,t+0.006);g.gain.exponentialRampToValueAtTime(0.0001,t+0.09);o.connect(g).connect(master);o.start(t);o.stop(t+0.12);burst(3800,1.5,0.015,0.03)},
+ bloop:()=>{if(!AC)return;const t=AC.currentTime,f=220+Math.random()*180,o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.6,t+0.07);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.02,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+0.1);o.connect(g).connect(master);o.start(t);o.stop(t+0.12)},clink:()=>{tone(2300,0.5,0.06);tone(3450,0.35,0.04)},chime:()=>{tone(523,1.4,0.05);setTimeout(()=>tone(784,1.6,0.04),130)}};
+let pourOn=false,bloopT=null;
+function setPour(on){if(!pourG)return;if(on===pourOn)return;pourOn=on;pourG.gain.setTargetAtTime(on?0.11:0,AC.currentTime,on?0.12:0.18);
+ clearTimeout(bloopT);if(on){const tick=()=>{if(!pourOn)return;sfx.bloop();bloopT=setTimeout(tick,140+Math.random()*320)};bloopT=setTimeout(tick,200)}}
+const snd=$('#snd');
+function paintSnd(){snd.innerHTML=soundOn?ICON_ON:ICON_OFF;snd.setAttribute('aria-pressed',String(soundOn))}
+paintSnd();
+snd.addEventListener('click',()=>{soundOn=!soundOn;paintSnd();if(!soundOn)mediaRelease();audioInit();if(master)master.gain.setTargetAtTime(soundOn?0.9:0,AC.currentTime,0.1);try{localStorage.setItem('slowpour.sound',soundOn?'1':'0')}catch(e){}});
+
+/* ---------- storage ---------- */
+const LS='slowpour.cups.v1';
+let cups=[],remote=null;
+try{cups=JSON.parse(localStorage.getItem(LS)||'[]');if(!Array.isArray(cups))cups=[]}catch(e){cups=[]}
+function lsSet(){try{localStorage.setItem(LS,JSON.stringify(cups))}catch(e){}}
+function storeNote(){$('#jStore').textContent=remote?'Your cups are saved to your Claude account. Only you can see them.':'Your cups stay on this device. Nothing is sent anywhere. Clearing your browser data clears them too, so export a backup now and then.'}
+async function addCup(x){cups.unshift(x);lsSet();if(remote){try{await remote.doc(x.id).set(x)}catch(e){}}}
+(async()=>{
+ try{
+  const c=window.claude;if(!c||!c.use)return;
+  const [db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!user)return;
+  const id=await user.id();if(!id)return;
+  const col=db.collection('data/users/'+id);
+  const snap=await Promise.race([col.orderBy('ts','desc').limit(500).get(),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),10000))]);
+  remote=col;
+  const got=snap.docs.filter(d=>d.exists).map(d=>Object.assign({},d.data(),{id:d.id}));
+  const ids=new Set(got.map(x=>x.id)),localOnly=cups.filter(x=>x&&!ids.has(x.id));
+  for(const x of localOnly){try{await col.doc(x.id).set(x)}catch(e){}}
+  cups=got.concat(localOnly).sort((a,b)=>(b.ts||0)-(a.ts||0));lsSet();
+  if(cur==='journal')renderJournal();
+ }catch(e){}
+ storeNote();
+})();
+storeNote();
+
+/* ---------- elements ---------- */
+const station=$('#station'),hold=$('#hold'),next=$('#next'),noteEl=$('#note'),meterEl=$('#meter'),scaleTxt=$('#scaleTxt');
+const G={scale:$('#gScale'),bowl:$('#gBowl'),grind:$('#gGrind'),brew:$('#gBrew'),kettle:$('#kettle'),serve:$('#gServe'),steam:$('#steam'),shadow:$('#shadow')};
+const bagEl=$('#bag'),crankL=$('#crankL'),knob=$('#knob'),grounds=$('#grounds'),hop=$('#hop'),falling=$('#falling');
+const bed=$('#bed'),crema=$('#crema'),bubbles=$('#bubbles'),pool=$('#pool'),sheen=$('#sheen'),coffee=$('#coffee'),ice=$('#ice'),cStream=$('#cStream'),kettle=$('#kettle');
+const sA=$('#streamA'),sB=$('#streamB'),sC=$('#streamC'),wdrops=[...$('#wdrops').children],splash=$('#splash'),ripple=$('#ripple'),splashDots=[...$('#splash g').children];
+const cDrops=$('#cDrops');cDrops.innerHTML='<ellipse rx="0" ry="0"/>'.repeat(10);const cDropEls=[...cDrops.children];
+const vfill=$('#vfill'),vIce=$('#vIce'),vStream=$('#vStream'),vTop=$('#vTop'),vLevel=$('#vLevel');
+
+// wavy filter paper rim + pleats
+{const cx=200,cy=162,rx=72,ry=15,N=30;let d='',pl='';
+ for(let i=0;i<=N;i++){const a=i/N*Math.PI*2,r=i%2?1.07:0.95,x=cx+Math.cos(a)*rx*r,y=cy+Math.sin(a)*ry*r-(Math.sin(a)<0?4:0);
+  if(i===0)d=`M${x.toFixed(1)} ${y.toFixed(1)}`;else{const am=(i-.5)/N*Math.PI*2,rm=i%2?1.12:0.9,mx=cx+Math.cos(am)*rx*rm,my=cy+Math.sin(am)*ry*rm-(Math.sin(am)<0?4:0);d+=` Q${mx.toFixed(1)} ${my.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`}
+  if(i%2&&i<N){const x0=cx+Math.cos(a)*rx*0.9,y0=cy+Math.sin(a)*ry*0.9-(Math.sin(a)<0?3:0),x2=cx+Math.cos(a)*rx*0.62,y2=cy+6+Math.sin(a)*ry*0.6;pl+=`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}"/>`}}
+ $('#paper').setAttribute('d',d+'Z');$('#pleats').innerHTML=pl}
+// bean pile
+const rows=[12,10,8,6,3],pileHtml=[];
+rows.forEach((n,r)=>{for(let i=0;i<n;i++){const sp=70-r*13,x=200+(n>1?-sp+2*sp*i/(n-1):0)+(Math.random()*6-3),y=302-r*6.5-Math.random()*2;
+ pileHtml.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${Math.round(Math.random()*180)})"><ellipse rx="6.4" ry="4.4" fill="${Math.random()<.5?'#5b301b':'#6b3a20'}"/><path d="M-4.5 .5Q0-2 4.5 .5" stroke="#d7b36d" stroke-width="1.1" fill="none"/></g>`)}});
+$('#pile').innerHTML=pileHtml.join('');
+const pileEls=[...$('#pile').children];
+{let h='';[[7,152],[6,148.5],[4,145.5]].forEach(([n,y],r)=>{for(let i=0;i<n;i++){const sp=34-r*9,x=200+(n>1?-sp+2*sp*i/(n-1):0);h+=`<g transform="translate(${f1(x)} ${y}) rotate(${(i*47+r*31)%180})"><ellipse rx="5" ry="3.5" fill="${(i+r)%2?'#5b301b':'#6b3a20'}"/><path d="M-3.5 .4Q0-1.6 3.5 .4" stroke="#d7b36d" stroke-width="1" fill="none"/></g>`}});$('#hopBeans').innerHTML=h;
+ $('#loadBeans').innerHTML='<ellipse rx="4.6" ry="3.2" fill="#5b301b"/>'.repeat(5);
+ let sp='';for(let i=0;i<22;i++)sp+=`<circle cx="${f1(170+((i*37)%60))}" cy="${f1(296+((i*53)%33))}" r="${i%3?1:1.4}"/>`;$('#gSpecks').innerHTML=sp}
+/* companion: a sleepy cat on even days, a plant that grows with the month's cups on odd days */
+const COMP={kind:Math.floor(Date.now()/864e5-new Date().getTimezoneOffset()/1440)%2?'plant':'cat',state:'sleep',st:0};
+function buildComp(){const g=$('#comp');
+ if(COMP.kind==='cat'){g.innerHTML=`<path d="M20 -6C42 -4 44 -26 28 -24" stroke="#d99a62" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+ <g id="catBody"><ellipse cx="0" cy="-14" rx="26" ry="14.5" fill="#e8b07a"/><path d="M-6 -27Q-4 -20-7 -14M2 -28.5Q4 -21 1 -15M10 -26.5Q12 -20 9 -15" stroke="#c98450" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+ <ellipse cx="-22" cy="-2.5" rx="6" ry="3.4" fill="#f1c99c"/><ellipse cx="-12" cy="-1.5" rx="5.5" ry="3.2" fill="#f1c99c"/>
+ <g id="catHead" transform="translate(-21 -21)"><path d="M-10 -5L-8 -18L-1 -9ZM10 -5L8 -18L1 -9Z" fill="#e8b07a"/><path d="M-8 -7L-7.2 -14L-3.5 -9ZM8 -7L7.2 -14L3.5 -9Z" fill="#f1b88c"/><circle r="11" fill="#e8b07a"/>
+ <path id="catShut" d="M-7 1q2.5 2.2 5 0M2 1q2.5 2.2 5 0" stroke="#3a2a22" stroke-width="1.5" fill="none" stroke-linecap="round"/><g id="catOpen" fill="#3a2a22" style="display:none"><circle cx="-4.2" cy="0.5" r="1.8"/><circle cx="4.2" cy="0.5" r="1.8"/></g>
+ <path d="M-1.6 4h3.2L0 5.8Z" fill="#d97a74"/><path d="M-13 3h-5M-13 5.5l-5 1.5M13 3h5M13 5.5l5 1.5" stroke="#c98450" stroke-width="1" stroke-linecap="round"/></g>
+ <text id="catZ" x="-14" y="-40" font-family="Patrick Hand, cursive" font-size="13" fill="#8d97a6">z</text>`}
+ else{const n=Math.min(12,3+cupsThisMonth());let lv='';for(let i=0;i<n;i++){const a=-68+i*(136/Math.max(1,n-1))+(i%2?6:-4),len=20+(i*7)%13;
+   lv+=`<g transform="rotate(${a.toFixed(1)})"><path d="M0 0V${-len*0.35}" stroke="#6f9a7c" stroke-width="1.6"/><ellipse cx="0" cy="${(-len*0.35-len/2).toFixed(1)}" rx="${(4.2+(i%3)).toFixed(1)}" ry="${(len/2).toFixed(1)}" fill="${i%3?'#8fb59a':'#7aa889'}"/><path d="M0 ${(-len*0.4).toFixed(1)}V${(-len*1.25).toFixed(1)}" stroke="#d8e8dc" stroke-width="1" opacity=".8"/></g>`}
+  g.innerHTML=`<g id="leaves" transform="translate(0 -34)">${lv}</g><path d="M-16 -30L16 -30L12 0L-12 0Z" fill="#e8a27a"/><rect x="-18.5" y="-36" width="37" height="7" rx="2" fill="#d88b62"/><path d="M-14 -20H14M-13 -12H13" stroke="#fffdf8" stroke-width="2" opacity=".7" stroke-linecap="round"/>`}}
+function cupsThisMonth(){const n=new Date();return cups.filter(c=>{const d=new Date(Number(c.ts)||0);return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()}).length}
+function compReact(state){COMP.state=state;COMP.st=0}
+function drawComp(t,dt){COMP.st+=dt;const g=$('#comp');if(!g.firstChild)return;
+ if(COMP.kind==='cat'){const body=$('#catBody'),head=$('#catHead');let sx=1,sy=1+0.035*Math.sin(t*1.6),hx=-21,hy=-21,open=false;
+  if(COMP.state==='stretch'){const k=Math.sin(Math.min(1,COMP.st/1.8)*Math.PI);sx=1+0.22*k;sy=1-0.12*k;hx=-21-10*k;hy=-21+3*k;open=k>0.3;if(COMP.st>1.8)COMP.state='sleep'}
+  else if(COMP.state==='perk'){const k=Math.min(1,COMP.st/0.4);hy=-21-7*k;open=true}
+  body.setAttribute('transform',`translate(0 0) scale(${sx.toFixed(3)} ${sy.toFixed(3)})`);head.setAttribute('transform',`translate(${hx.toFixed(1)} ${hy.toFixed(1)})`);
+  $('#catShut').style.display=open?'none':'';$('#catOpen').style.display=open?'':'none';
+  const z=$('#catZ');const zp=(t*0.35)%1;z.setAttribute('opacity',COMP.state==='sleep'?(Math.sin(zp*Math.PI)*0.9).toFixed(2):'0');z.setAttribute('y',(-38-zp*14).toFixed(1));z.setAttribute('x',(-14-zp*6).toFixed(1))}
+ else{const lv=$('#leaves');let sc=1;if(COMP.state!=='sleep'){const k=Math.sin(Math.min(1,COMP.st/0.9)*Math.PI);sc=1+0.1*k;if(COMP.st>0.9)COMP.state='sleep'}
+  lv.setAttribute('transform',`translate(0 -34) rotate(${(Math.sin(t*0.9)*2.2).toFixed(2)}) scale(${sc.toFixed(3)})`)}}
+/* soft taps on phones that support vibration (not iPhone) */
+function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+const hopEls=[...$('#hopBeans').children],loadEls=[...$('#loadBeans').children],speckEls=[...$('#gSpecks').children],partEls=[...$('#gParts').children];
+
+/* ---------- beans screen ---------- */
+function bagSVG(b){return `<svg viewBox="0 0 100 146" aria-hidden="true"><g filter="url(#paint)"><path d="M50 2V22" stroke="#3d6fa3" stroke-width="1.6"/><rect x="42" y="14" width="16" height="9" rx="2" fill="#2c5687"/>
+<path d="M16 26 L84 26 L90 138 Q90 142 86 142 L14 142 Q10 142 10 138 Z" fill="${b.bag}" stroke="#3d6fa3" stroke-width="2" stroke-linejoin="round"/>
+<path d="M16 26H84L85 38H15Z" fill="${b.bag}" stroke="#3d6fa3" stroke-width="2"/><path d="M20 32H80" stroke="${b.tc}" stroke-width="1.4" stroke-dasharray="3 3"/>
+<rect x="26" y="54" width="48" height="48" rx="4" fill="${b.label}"/><g fill="none" stroke="${b.mc}" stroke-width="2.2" stroke-linecap="round">${MOTIF[b.m]}</g>
+<text x="50" y="124" text-anchor="middle" fill="${b.tc}" font-family="Patrick Hand, cursive" font-size="17">Coffee</text><path d="M77 46 V130" stroke="${b.tc}" stroke-width="1.4" opacity=".5"/></g></svg>`}
+$('#bagGrid').innerHTML=BEANS.map((b,i)=>`<button class="bagb" data-i="${i}" aria-pressed="false">${bagSVG(b)}<span>${b.country}</span><small>${b.region}</small></button>`).join('');
+$('#bagGrid').addEventListener('click',e=>{const bt=e.target.closest('.bagb');if(!bt)return;audioInit();const b=BEANS[+bt.dataset.i];S.bean=b;
+ $$('.bagb').forEach(x=>{const on=x===bt;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});
+ $('#beanInfo').innerHTML=`<h2>${b.country}</h2><p class="reg">${b.region}</p><dl><div><dt>Process</dt><dd>${b.process}</dd></div><div><dt>Roast</dt><dd>${b.roast}</dd></div><div><dt>Tastes like</dt><dd>${b.notes}</dd></div></dl>`;
+ $('#start').disabled=false;sfx.bean();});
+function paintRecipe(){const R=RECIPE[S.mode];$('#recipe').textContent=S.mode==='hot'?`${R.dose} g coffee → ${R.water} g water at 93°C · medium-fine grind`:`${R.dose} g coffee → ${R.water} g water at 93°C over ${R.ice} g ice · medium-fine grind`}
+$$('[data-m]').forEach(b=>{b.setAttribute('aria-pressed',String(b.classList.contains('on')));b.addEventListener('click',()=>{S.mode=b.dataset.m;$$('[data-m]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});paintRecipe()})});
+paintRecipe();
+$('#start').addEventListener('click',()=>{if(!S.bean)return;audioInit();
+ Object.assign(S,{grams:0,turns:0,pend:0,q:0,water:0,brewed:0,si:1,fill:0,swell:0,k:-1,t0:performance.now(),tEnd:0,bt:0,dt2:0,drops:[],dAcc:0,sHead:0,sTail:0,tilt:0,bias:0,hitT:false,milk:0,mp:'',mpT:0,mix:0,vessel:S.mode==='iced'?'glass':'mug'});
+ $('#bagLabel').setAttribute('fill',S.bean.label==='#fffdf8'?'#9fb6d6':S.bean.label);
+ show('brew');setStep('weigh')});
+
+/* ---------- screens & steps ---------- */
+function show(n){cur=n;$$('.screen').forEach(s=>s.classList.toggle('on',s.id===n));window.scrollTo(0,0);S.holding=false;setPour(false);hold.classList.remove('on');if(n==='journal')renderJournal();paintClock()}
+const STEPS={
+ home:{t:'One slow cup.',x:'A pour-over that takes about two minutes and asks for one thing at a time. Weigh, grind, pour, breathe. Nothing to win, nothing to rush.'},
+ weigh:{t:'Weigh the beans',x:'Hold the button to tip beans into the bowl. Let go when the scale reads about ',h:'Hold to pour beans'},
+ grind:{t:'Grind slowly',x:'Drag in slow circles around the grinder, or hold the button. One turn for each breath.',h:'Hold to turn the handle'},
+ bloom:{t:'Let it bloom',x:'Pour  g of water to wet the grounds, then wait fifteen seconds. The coffee breathes out. You can too.',h:'Hold to pour water'},
+ pour:{t:'Pour in slow circles',x:'',h:'Hold to pour water'},
+ serve:{t:'Serve it',x:'Choose what you’ll drink from, then pour.',h:'Hold to pour'}};
+function vis(el,on){el.style.display=on?'':'none'}
+function note(m){if(noteEl.textContent!==m)noteEl.textContent=m}
+function meter(p){const v=Math.max(0,Math.min(1,p));meterEl.style.setProperty('--p',v*100+'%');const r=String(Math.round(v*100));if(meterBar.getAttribute('aria-valuenow')!==r)meterBar.setAttribute('aria-valuenow',r)}
+const meterBar=$('#meterBar');
+/* screen reader announcements for milestones only, so it never chatters */
+let sayT=0;function say(m){const e=$('#sr');clearTimeout(sayT);e.textContent='';sayT=setTimeout(()=>{e.textContent=m},80)}
+const SCENE={home:'A pour-over station: a glass dripper on a server, standing on a scale, with a kettle beside it.',weigh:'A bag of beans above a bowl on a scale.',grind:'A hand grinder on the scale. Beans go in the top and grounds fall into the drawer.',bloom:'Water pours onto the grounds in the dripper and drips into the server below.',pour:'Water pours onto the grounds in the dripper and drips into the server below.',serve:'The server tilts and pours coffee into your cup.'};
+function setHold(on){hold.disabled=!on;if(!on){S.holding=false;S.fpour=false;hold.classList.remove('on');setPour(false)}}
+function paintSteps(){const st=S.step;const idx=STEP_NAMES.findIndex(s=>s[0]===st);
+ $('#steps').innerHTML=st==='home'?'':STEP_NAMES.map((s,i)=>`<li class="${i<idx?'done':i===idx?'cur':''}"${i===idx?' aria-current="step"':''}><span>${s[1]}</span></li>`).join('')}
+function setVessel(v){S.vessel=v;const V=VES[v];$('#vClip').setAttribute('d',V.d);
+ const b=$('#vBody');b.setAttribute('d',V.d);b.setAttribute('fill',V.body);
+ const h=$('#vHandle');h.setAttribute('d',V.h);h.setAttribute('stroke',V.hs);h.setAttribute('stroke-width','10');
+ $('#vDeco').innerHTML=V.deco;vis(vLevel,!V.opaque);
+ $$('[data-v]').forEach(x=>{x.classList.toggle('on',x.dataset.v===v);x.setAttribute('aria-pressed',String(x.dataset.v===v))})}
+function setStep(st){
+ S.step=st;S.done=false;S.holding=false;setPour(false);S.phase=(st==='bloom'||st==='pour'||st==='serve')?'pour':'';
+ const c=STEPS[st];$('#bTitle').textContent=c.t;
+ $('#bText').textContent=st==='pour'?(S.mode==='hot'?'Bring it to 140 g, rest a breath, then on to 240 g. The kettle keeps the stream thin; you just stay with it.':'Bring it to 90 g, rest a breath, then on to 150 g. The ice in the server cools it as it lands.'):c.x;
+ {const R=RECIPE[S.mode];if(st==='weigh')$('#bText').textContent=`Hold the button to tip beans into the bowl. Let go when the scale reads about ${R.dose} g.`;
+ if(st==='bloom')$('#bText').textContent=`Pour ${R.stages[0]} g of water to wet the grounds: drag slow circles over the dripper, or hold the button. Then wait fifteen seconds and breathe.`;
+ if(st==='pour')$('#bText').textContent=S.mode==='hot'?`Bring it to ${R.stages[1]} g, rest a breath, then on to ${R.water} g. Drag slow circles over the dripper, or hold the button.`:`Bring it to ${R.stages[1]} g, rest a breath, then on to ${R.water} g over the ${R.ice} g of ice. Drag slow circles over the dripper, or hold the button.`;}
+ vis(G.scale,st!=='serve');vis(G.bowl,st==='weigh');vis(G.grind,st==='grind');vis(G.brew,st==='home'||st==='bloom'||st==='pour');
+ vis(G.kettle,st==='home'||st==='bloom'||st==='pour');vis(G.serve,st==='serve');if(st==='weigh'||st==='grind')vis(G.steam,false);
+ G.shadow.setAttribute('cy',st==='serve'?'374':'384');G.shadow.setAttribute('rx',st==='serve'?'112':'140');
+ station.classList.toggle('grab',st==='grind'||st==='bloom'||st==='pour');vis($('#srv'),st==='serve');vis($('#srvStream'),st==='serve');S.load=0;S.stilt=0;S.fpour=false;S.kx=0;
+ vis($('#holdWrap'),st!=='home');hold.disabled=false;$('#holdTxt').textContent=c.h||'';
+ $('#breath').hidden=true;$('#vessels').hidden=st!=='serve';$('#fix').hidden=true;
+ next.textContent=st==='home'?'Begin':'Continue';next.disabled=st!=='home';
+ meter(0);note(st==='grind'?`0 of ${TURNS} turns`:'');
+ if(st==='serve')setVessel(S.vessel);
+ if(st==='home'){S.t0=0;S.tEnd=0}
+ if(st==='home'||st==='weigh'){buildComp();compReact('sleep')}
+ $('#milkBtn').hidden=true;vis($('#pitcher'),false);vis($('#milkStream'),false);
+ paintSteps();paintClock();showHint(st);
+ station.setAttribute('aria-label',SCENE[st]||SCENE.home);
+ if(st!=='home'){const n=['weigh','grind','bloom','pour','serve'].indexOf(st)+1;say(`Step ${n} of 5: ${c.t}. ${$('#bText').textContent}`)}
+}
+function finish(msg,label){S.done=true;say(msg+(label?` Press ${label} when you're ready.`:' Press Continue when you are ready.'));setHold(false);note(msg);next.disabled=false;next.textContent=label||'Continue';sfx.chime();next.focus({preventScroll:true})}
+next.addEventListener('click',()=>{audioInit();const st=S.step;if(st==='home')return show('beans');if(st==='serve')return openReflect();
+ const order=['weigh','grind','bloom','pour','serve'];const i=order.indexOf(st);if(i>=0)setStep(order[i+1])});
+$('#milkBtn').addEventListener('click',()=>{if(S.mp)return;S.mp='in';S.mpT=0;$('#milkBtn').hidden=true;audioInit();note(S.mode==='iced'?'Cold milk, poured slowly. Watch it fall through the ice.':'Warm steamed milk, poured slowly. Watch it bloom into the coffee.');say('Pouring milk.')});
+$('#fix').addEventListener('click',()=>{S.grams=DOSE();S.k=-1;sfx.bean()});
+$$('[data-v]').forEach(b=>b.addEventListener('click',()=>{if(S.phase==='pour'&&S.fill===0)setVessel(b.dataset.v)}));
+
+/* hold input */
+const down=e=>{if(hold.disabled)return;e.preventDefault();audioInit();hideHints();S.holding=true;hold.classList.add('on');try{hold.setPointerCapture(e.pointerId)}catch(_){}};
+const up=()=>{S.holding=false;hold.classList.remove('on');setPour(false)};
+hold.addEventListener('pointerdown',down);['pointerup','pointercancel','lostpointercapture'].forEach(ev=>hold.addEventListener(ev,up));
+hold.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat&&!hold.disabled){e.preventDefault();audioInit();hideHints();S.holding=true;hold.classList.add('on')}});
+hold.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();up()}});
+hold.addEventListener('contextmenu',e=>e.preventDefault());
+window.addEventListener('blur',up);
+
+/* grinder drag */
+let dragging=false,lastA=0;
+function angleAt(e){const pt=station.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(station.getScreenCTM().inverse());return Math.atan2(p.y-210,p.x-200)}
+function svgPt(e){const pt=station.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(station.getScreenCTM().inverse())}
+const canFingerPour=()=>(S.step==='bloom'||S.step==='pour')&&S.phase==='pour'&&!hold.disabled;
+station.addEventListener('pointerdown',e=>{
+ if(canFingerPour()){e.preventDefault();audioInit();hideHints();S.fpour=true;S.finger=svgPt(e);S.lastMove=performance.now();try{station.setPointerCapture(e.pointerId)}catch(_){}return}
+ if(S.step!=='grind'||S.done||S.load<1)return;audioInit();hideHints();dragging=true;lastA=angleAt(e);try{station.setPointerCapture(e.pointerId)}catch(_){}});
+station.addEventListener('pointermove',e=>{if(!S.fpour)return;const p=svgPt(e);if(Math.hypot(p.x-S.finger.x,p.y-S.finger.y)>2)S.lastMove=performance.now();S.finger=p});
+station.addEventListener('pointermove',e=>{if(!dragging)return;const a=angleAt(e);let d=a-lastA;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;lastA=a;S.pend=Math.min(0.6,S.pend+Math.min(0.25,Math.abs(d)/(2*Math.PI)))});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>station.addEventListener(ev,()=>{dragging=false;S.fpour=false;setPour(S.holding)}));
+
+/* ---------- simulation ---------- */
+const isPouring=()=>S.holding||S.fpour;
+function aimHint(){if(!S.fpour)return '';if(Math.abs(S.kx||0)>30)return ' Try a little closer to the centre.';if(performance.now()-S.lastMove>1400)return ' Keep moving in slow, small circles.';return ''}
+function pourWater(dt,tgt){if(isPouring())S.water=Math.min(tgt,S.water+9*dt);setPour(isPouring())}
+function weighNote(){const g=S.grams;let m;
+ const T=DOSE();if(g<0.1)m='The bowl is empty. Take your time.';else if(g<T-0.5)m=g>T-4?'Nearly there. Go gently.':`Keep going. Aim for ${T} g.`;
+ else if(g<=T+1)m=`${T} g, near enough. Lovely.`;else m='A few extra beans. That’s alright, or take a few back.';
+ note(m);$('#fix').hidden=!(g>T+1)||S.holding;next.disabled=g<T-0.5||S.holding}
+function breathe(el){const tc=el%6,inh=tc<3,p=inh?tc/3:(tc-3)/3,e=(1-Math.cos(Math.PI*p))/2,s=inh?0.55+0.45*e:1-0.45*e;
+ $('#ringDot').style.setProperty('--s',s.toFixed(3));const t=inh?'Breathe in':'Breathe out';if($('#breathTxt').textContent!==t)$('#breathTxt').textContent=t}
+function update(dt){
+ const st=S.step,R=RECIPE[S.mode];
+ if(st==='weigh'){
+  S.btilt=(S.btilt||0)+((S.holding?1:0)-(S.btilt||0))*Math.min(1,dt*5);
+  if(S.holding&&S.btilt>0.85){const T=DOSE(),r=S.grams>T-2.5&&S.grams<T+1?1.8:3.4;S.grams=Math.min(24,S.grams+r*dt);S.bt-=dt;if(S.bt<=0){sfx.bean();S.bt=0.04+Math.random()*0.09}}
+  meter(S.grams/DOSE());if(!S.hitT&&S.grams>=DOSE()-0.5){S.hitT=true;buzz(15);say(`${DOSE()} grams. Let go, then continue.`)}weighNote();
+ }else if(st==='grind'&&!S.done&&S.load<1){
+  if(!hold.disabled)hold.disabled=true;S.load=Math.min(1,S.load+dt/1.3);S.bt-=dt;if(S.bt<=0){sfx.bean();S.bt=0.05+Math.random()*0.08}
+  note('Tipping in your beans…');if(S.load>=1){hold.disabled=false;note(`0 of ${TURNS} turns`);say(`Beans are in. Hold the button, or drag in circles, for ${TURNS} turns.`)}
+ }else if(st==='grind'&&!S.done){
+  const t0=S.turns,add=Math.min(S.pend,1.0*dt);S.pend=Math.max(0,S.pend-add);S.turns+=add+(S.holding?0.8*dt:0);S.tv=(S.turns-t0)/Math.max(dt,1e-3);
+  const q=Math.floor(S.turns*4);if(q>S.q){S.q=q;sfx.crunch()}
+  meter(S.turns/TURNS);
+  if(S.turns>=TURNS){S.turns=TURNS;finish('Medium-fine, like coarse sea salt. Breathe in the smell.')}else note(`${Math.floor(S.turns)} of ${TURNS} turns`);
+ }else if(st==='bloom'){
+  if(S.phase==='pour'){const B=BLOOM();pourWater(dt,B);meter(S.water/B);note(S.water>0?`${Math.round(S.water)} of ${B} g.`+aimHint():'');
+   if(S.water>=B){buzz(15);say('Now wait fifteen seconds while the coffee blooms. Breathe slowly.');S.phase='wait';S.bt=15;setHold(false);sfx.chime();vis($('#holdWrap'),false);$('#breath').hidden=false;note('Nothing to do now but watch it rise.')}}
+  else if(S.phase==='wait'){S.bt-=dt;const el=15-S.bt;S.swell=Math.min(1,el/3);breathe(el);
+   const t=`${Math.ceil(Math.max(0,S.bt))} seconds of bloom left`;if($('#bloomLeft').textContent!==t)$('#bloomLeft').textContent=t;
+   if(S.bt<=0){S.phase='done';compReact(COMP.kind==='cat'?'stretch':'bounce');$('#breath').hidden=true;vis($('#holdWrap'),true);meter(1);finish('Bloomed. The bed is ready for the rest of the water.')}}
+ }else if(st==='pour'){
+  const sg=R.stages;
+  if(S.phase==='pour'){const tgt=sg[S.si];pourWater(dt,tgt);meter(S.water/R.water);
+   if(S.water>=tgt){setHold(false);buzz(15);if(S.si<sg.length-1){S.phase='rest';S.bt=3;say(`${tgt} grams. Rest a moment.`)}else{S.phase='drain';S.bt=0;say('All the water is in. Watch the last drops fall through.')}}else note(`Pour to ${tgt} g.`+aimHint())}
+  else if(S.phase==='rest'){S.bt-=dt;note(`Rest here and let it settle… ${Math.max(1,Math.ceil(S.bt))}`);if(S.bt<=0){S.si++;S.phase='pour';setHold(true);say(`Pour on to ${sg[S.si]} grams.`)}}
+  else if(S.phase==='drain'){S.bt+=dt;note('Watch the last drops fall through.');if(S.bt>2&&(DRAIN()-S.brewed)<2.5&&!S.drops.length){S.phase='done';finish('That’s your cup, brewed one breath at a time.')}}
+ }else if(st==='serve'&&S.phase==='pour'){
+  S.stilt+=((S.holding?1:0)-S.stilt)*Math.min(1,dt*5);const flowing=S.stilt>0.85;if(flowing)S.fill=Math.min(1,S.fill+0.45*dt);setPour(flowing);meter(S.fill);
+  if(S.fill>0)$('#vessels').hidden=true;
+  if(S.fill>=1){S.phase='done';buzz([10,60,18]);compReact(COMP.kind==='cat'?'perk':'bounce');$('#milkBtn').textContent=S.mode==='iced'?'Add cold milk':'Add steamed milk';$('#milkBtn').hidden=false;S.tEnd=performance.now();try{localStorage.setItem('slowpour.hinted','1')}catch(e){}firstBrew=false;if(S.mode==='iced'){sfx.clink();setTimeout(sfx.clink,260)}
+   finish(S.mode==='iced'?'Listen to the ice settle. Take the first sip slowly.':'Warm in your hands. Take the first sip slowly.','Sit with it')}
+ }
+ if(st==='bloom'||st==='pour'){
+  const dr=DRAIN();S.brewed+=(dr-S.brewed)*Math.min(1,0.5*dt);
+  S.dripping=(DRAIN()-S.brewed)>1.5;
+ }else S.dripping=false;
+}
+function draw(t,dt){
+ const st=S.step;drawComp(t,dt);
+ const sc=st==='weigh'||st==='grind'?S.grams.toFixed(1)+' g':(st==='bloom'||st==='pour')?Math.round(S.water)+' g':'0.0 g';
+ if(scaleTxt.textContent!==sc)scaleTxt.textContent=sc;
+ if(st==='weigh'){const k=Math.min(pileEls.length,Math.round(S.grams/DOSE()*pileEls.length*0.85));if(k!==S.k){S.k=k;pileEls.forEach((b,i)=>b.style.display=i<k?'':'none')}falling.classList.toggle('on',S.holding&&S.btilt>0.85);
+  const e=S.btilt,ang=-140*e+(S.holding&&e>0.85?Math.sin(t*22)*2.5:0);bagEl.setAttribute('transform',`translate(${f1(262-20*e)} ${f1(128+4*e)}) rotate(${f1(ang)}) translate(0 -38)`)}
+ if(st==='grind'){const a=S.turns*Math.PI*2-Math.PI/2,kx=200+56*Math.cos(a),ky=110+14*Math.sin(a);
+  crankL.setAttribute('x2',f1(kx));crankL.setAttribute('y2',f1(ky));knob.setAttribute('cx',f1(kx));knob.setAttribute('cy',f1(ky));knob.setAttribute('r',(9+2*Math.sin(a)).toFixed(2));
+  const p=S.turns/TURNS,L=S.load||0,mh=36*p,top=330-mh;
+  grounds.setAttribute('d',mh>0.6?`M166 333L166 ${f1(top+5)}Q184 ${f1(top-2)} 200 ${f1(top-3)}Q216 ${f1(top-2)} 234 ${f1(top+5)}L234 333Z`:'');
+  speckEls.forEach(c=>{const on=+c.getAttribute('cy')>top+3;c.style.display=on?'':'none'});
+  const turning=L>=1&&!S.done&&(S.tv||0)>0.05;
+  partEls.forEach((c,i)=>{if(turning){c.setAttribute('cx',f1(193+((i*5+t*40)%14)));c.setAttribute('cy',f1(292+((t*2.4+i*0.26)%1)*Math.max(2,top-292)));c.setAttribute('r','1.4')}else c.setAttribute('r','0')});
+  const left=L*(1-p*0.95),k=Math.round(hopEls.length*left);hopEls.forEach((b,i)=>b.style.display=i<k?'':'none');
+  hop.setAttribute('rx',f1(44*L*(1-p*0.85)));hop.setAttribute('ry',f1(6*L*(1-p*0.85)));
+  loadEls.forEach((b,i)=>{if(L<1){b.style.display='';b.setAttribute('cx',f1(198+Math.sin(i*1.7)*6));b.setAttribute('cy',f1(56+((t*2.4+i*0.21)%1)*90))}else b.style.display='none'})}
+ if(st==='home'||st==='bloom'||st==='pour'){
+  const pouring=isPouring()&&S.phase==='pour'&&(st==='bloom'||st==='pour');
+  S.tilt+=((pouring?1:0)-S.tilt)*Math.min(1,dt*7);
+  const tk=S.fpour&&S.finger?Math.max(-38,Math.min(38,S.finger.x-201)):0;
+  S.kx=(S.kx||0)+(tk-(S.kx||0))*Math.min(1,dt*8);
+  const wob=S.fpour?0:S.tilt*Math.sin(t*2.4)*7,kxo=S.kx+wob;
+  kettle.setAttribute('transform',S.tilt>0.005||Math.abs(S.kx)>0.3?`translate(${f1(kxo)} 0) rotate(${f1(-10*S.tilt)} 300 100)`:'');
+  if(pouring)S.bias+=(S.kx*0.22-S.bias)*Math.min(1,dt*1.5);
+  const bias=st==='home'?0:S.bias;
+  const wet=st==='home'||S.water>0;
+  const gap=Math.max(0,DRAIN()-S.brewed)+(st==='bloom'&&pouring?6:0);
+  const sw=st==='home'?0.6:S.swell, breathe=st==='bloom'&&S.phase==='wait'?Math.sin(t*1.3)*0.04:0;
+  bed.setAttribute('cy',f1(170-3*sw));
+  crema.setAttribute('cy',f1(170-3*sw));crema.setAttribute('cx',f1(202+bias));crema.setAttribute('rx',wet?f1(26+8*sw+breathe*20):'0');crema.setAttribute('ry',wet?f1(5.6+1.6*sw):'0');
+  bubbles.setAttribute('opacity',st==='bloom'&&S.phase==='wait'?(0.55+0.35*Math.sin(t*3)).toFixed(2):(st==='home'?'.5':'0'));
+  bubbles.setAttribute('transform',`translate(${f1(bias)} ${f1(-3*sw)})`);
+  const pr=gap>0.8?Math.min(58,18+gap*0.5):0;
+  pool.setAttribute('rx',f1(pr));pool.setAttribute('ry',f1(pr*0.21));pool.setAttribute('cy',f1(168-3*sw));
+  sheen.setAttribute('d',pr>24?`M${f1(201-pr*0.5)} ${f1(166-3*sw)} Q201 ${f1(163-3*sw-pr*0.04)} ${f1(201+pr*0.2)} ${f1(165-3*sw)}`:'');
+  const lvl=st==='home'?0.42:Math.min(1,S.brewed*(S.mode==='iced'?1+0.5*RECIPE.iced.ice/RECIPE.iced.water:1)/(RECIPE[S.mode].water+10))*0.88,h=84*lvl;
+  coffee.setAttribute('y',f1(348-h));coffee.setAttribute('height',f1(h));
+  vis(ice,S.mode==='iced'&&st!=='home');
+  /* coffee dripping into the server: drops when slow, a thin breaking stream when fast */
+  const surf=348-h,flow=st==='home'?1.2:Math.max(0,DRAIN()-S.brewed);
+  const sFrac=flow>6?Math.min(1,(flow-6)/18):0,sEnd=254+(surf-254)*sFrac*0.8;
+  if(sFrac>0){const w=Math.sin(t*9)*0.6;cStream.setAttribute('d',`M200 252 Q${f1(200+w)} ${f1((252+sEnd)/2)} 200 ${f1(sEnd)}`);cStream.setAttribute('stroke-width',f1(1.6+sFrac*2.6))}
+  else if(cStream.getAttribute('d'))cStream.setAttribute('d','');
+  S.dAcc+=dt*(flow>0.15?Math.min(10,0.7+flow*0.3):0);
+  while(S.dAcc>=1){S.dAcc-=1;if(S.drops.length<cDropEls.length)S.drops.push({y:sFrac>0?sEnd:253,v:sFrac>0?120:10})}
+  S.dSnd-=dt;
+  S.drops=S.drops.filter(d=>{d.v+=650*dt;d.y+=d.v*dt;if(d.y>=surf){if(S.dSnd<=0&&st!=='home'){sfx.drip();S.dSnd=0.12}return false}return true});
+  cDropEls.forEach((e,i)=>{const d=S.drops[i];if(d){e.setAttribute('cx',f1(200+Math.sin(i*2.3)*0.6));e.setAttribute('cy',f1(d.y));e.setAttribute('rx','2.7');e.setAttribute('ry',f1(3+Math.min(2.6,d.v*0.006)))}else if(e.getAttribute('rx')!=='0'){e.setAttribute('rx','0');e.setAttribute('ry','0')}});
+  /* water from the kettle: grows from the spout, falls away when you let go */
+  if(pouring&&S.tilt>0.6){if(S.sTail>0){S.sHead=0;S.sTail=0}S.sHead=Math.min(1,S.sHead+dt*5)}
+  else if(S.sHead>0){S.sHead=Math.min(1,S.sHead+dt*5);S.sTail=Math.min(1,S.sTail+dt*(2.5+7*S.sTail));if(S.sTail>=1){S.sHead=0;S.sTail=0}}
+  const x1=212+kxo,y1=92+15*S.tilt,x2=201+S.kx*0.95+wob*0.5,y2=166-3*sw+(S.fpour&&S.finger?Math.max(-4,Math.min(4,(S.finger.y-168)*0.1)):0),ph=t*13;
+  const P=u=>[x1+(x2-x1)*(1-(1-u)**3)+Math.sin(ph+u*9)*0.8*u,y1+(y2-y1)*u];
+  if(S.sHead>0&&S.sHead>S.sTail){
+   const n=16,L=[],R=[],mid=[],mid2=[];
+   for(let i=0;i<=n;i++){const u=S.sTail+(S.sHead-S.sTail)*i/n,[x,y]=P(u),w=(5.4-2*u)*(i===0&&S.sTail>0?0.5:1)*(i===n&&S.sHead<1?0.6:1);
+    L.push(`${f1(x-w/2)} ${f1(y)}`);R.unshift(`${f1(x+w/2)} ${f1(y)}`);mid.push(`${f1(x-0.7+Math.sin(ph*1.3+u*12)*0.5)} ${f1(y)}`);mid2.push(`${f1(x+1+Math.sin(ph*0.9+u*10+1)*0.4)} ${f1(y)}`)}
+   sA.setAttribute('d',`M${L.join('L')}L${R.join('L')}Z`);sB.setAttribute('d',`M${mid.join('L')}`);sC.setAttribute('d',`M${mid2.join('L')}`);
+  }else if(sA.getAttribute('d')){sA.setAttribute('d','');sB.setAttribute('d','');sC.setAttribute('d','')}
+  // loose drops at the front of a new stream and behind the tail of a finishing one
+  const dropU=[S.sHead>0&&S.sHead<1&&S.sTail===0?S.sHead+0.07:-1,S.sTail>0?S.sTail-0.06:-1,S.sTail>0?S.sTail-0.15:-1];
+  wdrops.forEach((c,i)=>{const u=dropU[i];if(u>0&&u<1){const [x,y]=P(u);c.setAttribute('cx',f1(x));c.setAttribute('cy',f1(y));c.setAttribute('r',i?'1.6':'2')}else c.setAttribute('r','0')});
+  // splash where the water lands
+  const landing=S.sHead>=1&&S.sTail<0.95;splash.setAttribute('opacity',landing?'1':'0');
+  if(landing){ripple.setAttribute('cx',f1(x2));ripple.setAttribute('cy',f1(y2+1));ripple.setAttribute('rx',f1(6+((t*3)%1)*7));ripple.setAttribute('opacity',f1(1-((t*3)%1)));
+   splashDots.forEach((c,i)=>{const k=(t*4+i*0.27)%1,dir=i%2?1:-1;c.setAttribute('cx',f1(x2+dir*(3+k*7+i)));c.setAttribute('cy',f1(y2-Math.sin(k*Math.PI)*(5+i))) })}
+  vis(G.steam,S.mode==='hot');G.steam.setAttribute('transform','translate(206 150)');
+ }
+ if(st==='serve'){
+  const V=VES[S.vessel],h=(348-V.top-14)*S.fill*0.92,surf=V.opaque?V.top:348-h;
+  vfill.setAttribute('y',f1(348-h));vfill.setAttribute('height',f1(h));
+  vTop.setAttribute('opacity',V.opaque?Math.min(1,S.fill*1.4).toFixed(2):'0');
+  vis(vIce,S.mode==='iced');
+  if(vStream.getAttribute('d'))vStream.setAttribute('d','');
+  /* milk: a small clear pitcher comes in, tilts and pours a thin stream into the black coffee */
+  const iced=S.mode==='iced';
+  if(S.mp&&S.mp!=='done'){S.mpT+=dt;
+   if(S.mp==='in'&&S.mpT>0.7){S.mp='pour';S.mpT=0}
+   else if(S.mp==='pour'){if(S.mpT>0.35){S.milk=Math.min(1,S.milk+dt/2.4);setPour(S.milk<1)}if(S.milk>=1){S.mp='out';S.mpT=0;setPour(false);say('Milk added. Watch it mix into a soft latte colour.')}}
+   else if(S.mp==='out'&&S.mpT>0.8){S.mp='done'}}
+  if(S.milk>=1&&(S.mix||0)<1)S.mix=Math.min(1,(S.mix||0)+dt/3.2);
+  const mx=S.milk>=1?(1-Math.cos(Math.PI*(S.mix||0)))/2:0;
+  const mk=S.milk||0,topR0=1.25*V.top-62,surfR0=1.25*surf-62;
+  {const pit=$('#pitcher'),ms=$('#milkStream'),ease=x=>x<0?0:x>1?1:(1-Math.cos(Math.PI*x))/2;
+   if(S.mp&&S.mp!=='done'){vis(pit,true);
+    const SC=1.7,R58=58*Math.PI/180,PX=205-SC*(21*Math.cos(R58)+22*Math.sin(R58)),PY=topR0-32-SC*(21*Math.sin(R58)-22*Math.cos(R58)),A=[340,-60],B=[PX+6,PY-16];let x,y,r;
+    if(S.mp==='in'){const k=ease(S.mpT/0.7);x=A[0]+(B[0]-A[0])*k;y=A[1]+(B[1]-A[1])*k;r=0}
+    else if(S.mp==='pour'){const k=ease(S.mpT/0.35);x=B[0]+(PX-B[0])*k;y=B[1]+(PY-B[1])*k;r=58*k}
+    else{const k=ease(S.mpT/0.8);x=PX+(A[0]-PX)*k;y=PY+(A[1]-PY)*k;r=58*(1-Math.min(1,k*1.6))}
+    const ar=r*Math.PI/180,co=Math.cos(ar),si=Math.sin(ar),sc=SC;
+    pit.setAttribute('transform',`translate(${f1(x)} ${f1(y)}) rotate(${f1(r)}) scale(${sc})`);
+    // milk inside stays level with the table
+    const L=Math.max(0.03,0.72*(1-mk)),g=[si,co],nn=[co,-si],ds=[[-16,-18],[16,-18],[16,18],[-16,18]].map(q=>q[0]*g[0]+q[1]*g[1]);
+    const cmx=Math.max(...ds),cmn=Math.min(...ds),cc=cmx-L*(cmx-cmn),qx=g[0]*cc,qy=g[1]*cc;
+    $('#pMilk').setAttribute('d',`M${f1(qx-nn[0]*60)} ${f1(qy-nn[1]*60)}L${f1(qx+nn[0]*60)} ${f1(qy+nn[1]*60)}L${f1(qx+nn[0]*60+g[0]*80)} ${f1(qy+nn[1]*60+g[1]*80)}L${f1(qx-nn[0]*60+g[0]*80)} ${f1(qy-nn[1]*60+g[1]*80)}Z`);
+    $('#pMilk').setAttribute('fill',iced?'#f7f1e6':'#f3e7d3');
+    const sx=x+sc*(21*co+22*si),sy=y+sc*(21*si-22*co);if(S.mp==='pour'&&S.mpT>0.3)S.landX=(sx+50)/1.25;
+    if(S.mp==='pour'&&S.mpT>0.3&&mk<1){vis(ms,true);const w=Math.sin(t*11)*0.8;ms.setAttribute('d',`M${f1(sx)} ${f1(sy)}Q${f1(sx+1.5)} ${f1(sy+8)} ${f1(sx+w)} ${f1(sy+18)}L${f1(sx+w*0.5)} ${f1(surfR0)}`);ms.setAttribute('stroke',iced?'#f7f1e6':'#f3e7d3')}
+    else vis(ms,false)}
+   else{vis(pit,false);vis(ms,false)}}
+  const lx=S.landX||204;
+  if(V.opaque){$('#vMilk').setAttribute('opacity','0');
+   vTop.setAttribute('fill',mk>0?mixHex(mixHex('#5b301b','#9c6f49',mk),iced?'#bb9068':'#b07f57',mx):'#5b301b');
+   const fr=iced?0.55:1;$('#vFoam').setAttribute('rx',f1(42*Math.min(1,mk*1.3)*fr));$('#vFoam').setAttribute('ry',f1(4.6*Math.min(1,mk*1.3)*fr));$('#vFoam').setAttribute('cx',f1(lx));
+   $('#vSwirl').setAttribute('opacity',f1(Math.min(1,Math.max(0,mk-0.5)*1.6)*(1-0.75*mx)));$('#vSwirl').setAttribute('transform',`rotate(${(mk*30).toFixed(1)} 200 237)`)}
+  else{$('#vSwirl').setAttribute('opacity','0');$('#vFoam').setAttribute('rx','0');const vm=$('#vMilk');
+   if(mk>0){vm.setAttribute('opacity','1');
+    const depth=(348-surf)*(iced?Math.min(1,mk*1.25):mk*0.8),n=18,Lp=[],Rp=[];
+    for(let i=0;i<=n;i++){const u=i/n,y=surf+depth*u,wig=Math.sin(u*7+t*1.3)*6*u+Math.sin(u*13+1.7)*3*u,w=2.5+(iced?13:18)*Math.pow(u,0.8)*Math.min(1,mk*1.4);
+     Lp.push(`${f1(lx+wig-w)} ${f1(y)}`);Rp.unshift(`${f1(lx+wig+w*(0.7+0.3*Math.sin(u*5)))} ${f1(y)}`)}
+    let d=`<path d="M${Lp.join('L')}L${Rp.join('L')}Z" fill="#f3e6d2" stroke="none" opacity="${f1(0.88*(1-mx))}"/>`;
+    for(let i=0;i<5;i++){const y0=surf+depth*(0.25+i*0.15),sx2=lx+(i%2?14:-14)*Math.min(1,mk*1.5),len=16+i*4;
+     d+=`<path d="M${f1(lx)} ${f1(y0)}C${f1(sx2)} ${f1(y0-6)} ${f1(sx2+(i%2?8:-8))} ${f1(y0+len*0.6)} ${f1(sx2)} ${f1(y0+len)}" stroke="#efdcc2" stroke-width="${2+i%3}" opacity="${f1(0.6*mk*(1-mx))}"/>`}
+    if(iced&&mk>0.55){const ph=(mk-0.55)/0.45;d+=`<path d="M150 ${f1(348-16*ph)}Q${f1(lx)} ${f1(348-26*ph)} 250 ${f1(348-12*ph)}L250 350L150 350Z" fill="#ead9bf" stroke="none" opacity="${f1(0.75*(1-mx))}"/>`}
+    d+=`<rect x="150" y="${f1(surf-1)}" width="100" height="${f1((iced?3.5:10)*Math.min(1,mk*1.5))}" fill="${iced?'#f3e6d2':'#efe2cc'}" stroke="none" opacity=".92"/>`;
+    vm.innerHTML=d;vfill.setAttribute('fill',mixHex(mixHex('#5b301b','#6e4024',mk*0.8),iced?'#b38660':'#a87650',mx))}
+   else{vm.innerHTML='';vm.setAttribute('opacity','0');vfill.setAttribute('fill','#5b301b')}}
+  if(S.phase!=='pour')S.stilt+=(0-S.stilt)*Math.min(1,dt*5);
+  const e=S.stilt,topR=1.25*V.top-62,cx=78+82*e,cy=347+((topR-53)-347)*e,a=70*e,ar=a*Math.PI/180,co=Math.cos(ar),si=Math.sin(ar);
+  $('#srv').setAttribute('transform',`translate(${f1(cx)} ${f1(cy)}) rotate(${f1(a)}) scale(-0.55 0.55) translate(-200 -300)`);
+  const sx=cx+23.1*co+26.4*si,sy=cy+23.1*si-26.4*co;
+  const Lv=Math.max(0.04,(1-S.fill)*0.82),g=[-si,co],nn=[co,si],dots=[[132,252],[268,252],[268,348],[132,348]].map(q=>q[0]*g[0]+q[1]*g[1]);
+  const cmax=Math.max(...dots),cmin=Math.min(...dots),cc=cmax-Lv*(cmax-cmin),d0=200*g[0]+300*g[1],qx=200+g[0]*(cc-d0),qy=300+g[1]*(cc-d0);
+  const P1=[qx-nn[0]*300,qy-nn[1]*300],P2=[qx+nn[0]*300,qy+nn[1]*300];
+  $('#srvCoffee').setAttribute('d',`M${f1(P1[0])} ${f1(P1[1])}L${f1(P2[0])} ${f1(P2[1])}L${f1(P2[0]+g[0]*400)} ${f1(P2[1]+g[1]*400)}L${f1(P1[0]+g[0]*400)} ${f1(P1[1]+g[1]*400)}Z`);
+  const surfR=1.25*surf-62;
+  $('#srvStream').setAttribute('d',S.phase==='pour'&&S.holding&&e>0.85?`M${f1(sx)} ${f1(sy)}Q${f1(sx+6)} ${f1((sy+surfR)/2)} 200 ${f1(surfR)}`:'');
+  vis(G.steam,S.mode==='hot'&&S.fill>0.6);G.steam.setAttribute('transform',`translate(${1.25*204-50} ${f1(1.25*(V.top-6)-62)}) scale(1.25)`);
+ }
+}
+const clock=$('#clock');
+function paintClock(){const on=cur==='brew'&&S.t0>0&&S.step!=='home';clock.hidden=!on;if(on){const s=((S.tEnd||performance.now())-S.t0)/1000,v=fmt(s);if(clock.textContent!==v)clock.textContent=v}}
+let last=performance.now();
+/* ---------- pause when the app is hidden ---------- */
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur==='brew'&&S.t0>0&&!S.tEnd&&S.step!=='home'&&!S.paused){
+ S.paused=true;S.pauseAt=performance.now();up();setPour(false);mediaRelease();if(AC)AC.suspend().catch(()=>{});$('#pauseVeil').hidden=false;$('#resume').focus()}});
+$('#resume').addEventListener('click',()=>{if(!S.paused)return;S.t0+=performance.now()-S.pauseAt;S.paused=false;$('#pauseVeil').hidden=true;audioInit();hold.focus({preventScroll:true})});
+/* ---------- first-brew hints ---------- */
+let firstBrew=false;try{firstBrew=localStorage.getItem('slowpour.hinted')!=='1'}catch(e){}
+const ghost=$('#ghost'),grindHint=$('#grindHint');
+function showHint(st){const on=firstBrew&&['weigh','grind','bloom','pour','serve'].includes(st);ghost.hidden=!(on&&st!=='grind');grindHint.style.display=on&&st==='grind'?'':'none'}
+function hideHints(){ghost.hidden=true;grindHint.style.display='none'}
+function loop(t){const dt=Math.min(0.05,(t-last)/1000);last=t;if(cur==='brew'&&!S.paused){update(dt);draw(t/1000,dt);paintClock()}requestAnimationFrame(loop)}
+
+/* ---------- reflect & journal ---------- */
+/* prompts follow the time of day: look ahead in the morning, notice in the afternoon, look back at night */
+const PROMPTS={intention:{pill:'Intention',label:'Today I want to give my attention to…',tag:'Intention'},
+ noticing:{pill:'Noticing',label:'One small good thing so far…',tag:'Noticing'},
+ grateful:{pill:'Grateful for',label:'Today I’m grateful for…',tag:'Grateful for'},
+ note:{pill:'Note to self',label:'A note to myself…',tag:'Note to self'}};
+const KINDS=['intention','noticing','grateful'];
+const kindForNow=()=>{const h=new Date().getHours();return h>=4&&h<12?'intention':h>=12&&h<17?'noticing':'grateful'};
+function setPrompt(p){S.prompt=p==='main'?S.mainKind:p;const isNote=S.prompt==='note';
+ $('#pMain').textContent=PROMPTS[S.mainKind].pill;$('#pMain').classList.toggle('on',!isNote);$('[data-p="note"]').classList.toggle('on',isNote);
+ $('#pMain').setAttribute('aria-pressed',String(!isNote));$('[data-p="note"]').setAttribute('aria-pressed',String(isNote));$('#rLabel').textContent=PROMPTS[S.prompt].label;$('#pSwap').hidden=isNote}
+$$('[data-p]').forEach(b=>b.addEventListener('click',()=>setPrompt(b.dataset.p)));
+$('#pSwap').addEventListener('click',()=>{S.mainKind=KINDS[(KINDS.indexOf(S.mainKind)+1)%KINDS.length];setPrompt('main')});
+function lookBack(){const now=new Date(),y=new Date(now.getFullYear(),now.getMonth(),now.getDate()-1),k=dayKey(y);
+ const c=cups.find(x=>x.prompt==='intention'&&x.text&&dayKey(new Date(Number(x.ts)||0))===k);
+ const el=$('#rBack');if(c){el.innerHTML=`Yesterday you set out to give your attention to: <b>${esc(c.text)}</b>`;el.hidden=false}else el.hidden=true}
+function openReflect(){const b=S.bean,R=RECIPE[S.mode];S.secs=Math.round(((S.tEnd||performance.now())-S.t0)/1000);
+ let qi;do{qi=Math.floor(Math.random()*QUOTES.length)}while(qi===S.lastQ);S.lastQ=qi;S.quote=QUOTES[qi];
+ $('#rDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+ $('#rQuote').textContent=S.quote;
+ $('#rMeta').textContent=`${b.country}, ${b.region} · ${R.dose} g → ${R.water} g${S.mode==='iced'?` over ${R.ice} g ice`:''} · ${S.vessel} · ${fmt(S.secs)} of slow`;
+ $('#rText').value='';S.mainKind=kindForNow();setPrompt('main');lookBack();show('reflect')}
+$('#save').addEventListener('click',async()=>{const b=S.bean;if(!b)return;
+ const x={milk:S.milk>0.5,id:'c'+Date.now(),ts:Date.now(),bean:`${b.country}, ${b.region}`,mode:S.mode,vessel:S.vessel,dose:RECIPE[S.mode].dose,water:RECIPE[S.mode].water,secs:S.secs||0,quote:S.quote||'',prompt:S.prompt,text:$('#rText').value.trim().slice(0,160)};
+ S.justSaved=x.id;{const n=new Date();month=new Date(n.getFullYear(),n.getMonth(),1)}$('#save').disabled=true;await addCup(x);$('#save').disabled=false;setStep('home');show('journal')});
+/* ---------- shelf of cups ---------- */
+const CUPC={Ethiopia:['#f1c76a','#2c5687','band'],Colombia:['#e0775a','#fffdf8','zigzag'],Kenya:['#2c5687','#9fb6d6','waves'],Guatemala:['#8fb59a','#fffdf8','grid'],Thailand:['#f1b88c','#5b301b','dots'],Brazil:['#9fb6d6','#2c5687','stripes']};
+function pattern(kind,col,x0,x1,y0,y1){let o='';
+ if(kind==='stripes')for(let y=y0+6;y<y1;y+=7)o+=`<path d="M${x0} ${y}H${x1}"/>`;
+ else if(kind==='grid'){for(let x=x0+6;x<x1;x+=8)o+=`<path d="M${x} ${y0}V${y1}"/>`;for(let y=y0+7;y<y1;y+=9)o+=`<path d="M${x0} ${y}H${x1}"/>`}
+ else if(kind==='dots'){let r=0;for(let y=y0+6;y<y1;y+=8,r++)for(let x=x0+5+(r%2)*4;x<x1;x+=8)o+=`<circle cx="${x}" cy="${y}" r="1.5" fill="${col}" stroke="none"/>`}
+ else if(kind==='waves')for(let y=y0+7;y<y1;y+=8){o+=`<path d="M${x0} ${y}`;for(let x=x0;x<x1;x+=8)o+=`q2-3 4 0t4 0`;o+='"/>'}
+ else if(kind==='zigzag')for(let y=y0+8;y<y1;y+=9){o+=`<path d="M${x0} ${y}`;for(let x=x0;x<x1;x+=6)o+=`l3-3 3 3`;o+='"/>'}
+ else o+=`<rect x="${x0}" y="${(y0+y1)/2-5}" width="${x1-x0}" height="10" fill="${col}" stroke="none"/><path d="M${x0} ${(y0+y1)/2-8}H${x1}M${x0} ${(y0+y1)/2+8}H${x1}"/>`;
+ return `<g fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round">${o}</g>`}
+function cupSVG(c,k){
+ const b=BEANS.find(x=>String(c.bean||'').startsWith(x.country))||BEANS[0],[body,pc,kind]=CUPC[b.country],iced=c.mode==='iced',id='cp'+k;
+ const steam=iced?'':'<path d="M27 10c-4-4 3-6-1-10M33 11c-4-4 3-6-1-10" fill="none" stroke="#9fb6d6" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>';
+ const cube=(x,y,r)=>`<rect x="${x}" y="${y}" width="9" height="8" rx="2" fill="#f4fbfb" opacity=".9" transform="rotate(${r} ${x+4} ${y+4})"/>`;
+ let art;
+ if(c.vessel==='glass'){const d='M17 16 L43 16 L40 66 L20 66 Z';
+  art=`<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><path d="${d}" fill="#e3f0ef"/><g clip-path="url(#${id})"><rect x="14" y="30" width="34" height="40" fill="${c.milk?'#a87650':'#5b301b'}"/>${c.milk?'<path d="M22 32c6 8-6 14 2 24M33 32c-5 9 6 13-1 24" stroke="#f3e6d2" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/>':''}${iced?cube(21,34,-8)+cube(30,40,10)+cube(24,50,4):''}<rect x="14" y="16" width="34" height="7" fill="${body}"/></g><path d="${d}" fill="none" stroke="#3d6fa3" stroke-width="1.8" stroke-linejoin="round"/><path d="M24 26 L25 62" stroke="#fffdf8" stroke-width="2" opacity=".7"/>`}
+ else if(c.vessel==='bottle'){const d='M25 10 H35 V18 Q45 22 45 30 V64 Q45 66 43 66 H17 Q15 66 15 64 V30 Q15 22 25 18 Z';
+  art=`<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><path d="${d}" fill="#cde8e6"/><g clip-path="url(#${id})"><rect x="12" y="34" width="36" height="34" fill="${c.milk?'#a87650':'#5b301b'}"/>${iced?cube(19,36,-6)+cube(30,44,8):''}<rect x="12" y="40" width="36" height="16" fill="${body}"/>${pattern(kind,pc,12,48,40,56)}</g><rect x="24" y="5" width="12" height="6" rx="1.5" fill="#2c5687"/>`}
+ else{const d='M13 24 L47 24 L45 62 Q45 66 41 66 L19 66 Q15 66 15 62 Z';
+  art=`<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><path d="M46 32 C57 32 57 52 44 52" fill="none" stroke="${body}" stroke-width="5" stroke-linecap="round"/><path d="${d}" fill="${body}"/><g clip-path="url(#${id})">${pattern(kind,pc,13,47,24,66)}</g><ellipse cx="30" cy="24" rx="17" ry="3.6" fill="#e9eef5"/><ellipse cx="30" cy="24.6" rx="14" ry="2.6" fill="${c.milk?'#a5774f':'#5b301b'}"/>${c.milk?'<path d="M23 24.6c3-2 9-2 11 0" stroke="#f3e6d2" stroke-width="1.4" fill="none" stroke-linecap="round"/>':''}${iced?cube(24,18,-10):''}`}
+ return `<svg viewBox="0 0 60 70" aria-hidden="true"><g filter="url(#paint)">${art}</g>${steam}</svg>`}
+const dayKey=d=>`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+let month=(()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),1)})();
+function renderShelf(){
+ const y=month.getFullYear(),m=month.getMonth(),days=new Date(y,m+1,0).getDate(),lead=(new Date(y,m,1).getDay()+6)%7,now=new Date(),today=dayKey(now);
+ $('#sMonth').textContent=month.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ $('#mNext').disabled=y>now.getFullYear()||(y===now.getFullYear()&&m>=now.getMonth());
+ const byDay={};for(const c of cups){const d=new Date(Number(c.ts)||0);if(d.getFullYear()===y&&d.getMonth()===m)(byDay[d.getDate()]=byDay[d.getDate()]||[]).push(c)}
+ let html='',cells=[];for(let i=0;i<lead;i++)cells.push(null);for(let d=1;d<=days;d++)cells.push(d);while(cells.length%7)cells.push(null);
+ let k=0;
+ for(let w=0;w<cells.length;w+=7){const wk=cells.slice(w,w+7);
+  const fut=wk.every(d=>!d||new Date(y,m,d)>now);
+  html+=`<div class="srow${fut?' fut':''}">`+wk.map(d=>{if(!d)return '<div class="slot"></div>';const list=byDay[d],past=new Date(y,m,d)<=now;
+   if(list){const c=list[0],n=list.length;return `<div class="slot"><button class="cupb${list.some(x=>x.id===S.justSaved)?' drop':''}" data-day="${d}" aria-label="${esc(d+' '+month.toLocaleDateString(undefined,{month:'long'}))}: ${esc(c.bean)}, ${n} cup${n>1?'s':''}">${cupSVG(c,k++)}</button></div>`}
+   return `<div class="slot">${past?'<span class="spot"></span>':''}</div>`}).join('')+'</div><div class="plank"></div>';
+  html+='<div class="snum">'+wk.map(d=>d?`<span class="${dayKey(new Date(y,m,d))===today?'tdy':''}${byDay[d]?' has':''}">${d}${byDay[d]&&byDay[d].length>1?'×'+byDay[d].length:''}</span>`:'<span></span>').join('')+'</div>'}
+ $('#shelf').innerHTML=html}
+$('#shelf').addEventListener('click',e=>{const b=e.target.closest('.cupb');if(!b)return;const el=document.getElementById('d-'+b.dataset.day);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});
+$('#mPrev').addEventListener('click',()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);renderJournal()});
+$('#mNext').addEventListener('click',()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);renderJournal()});
+function renderJournal(){
+ renderShelf();
+ const L=$('#jList'),y=month.getFullYear(),m=month.getMonth(),mName=month.toLocaleDateString(undefined,{month:'long'});
+ const inMonth=cups.filter(c=>{const d=new Date(Number(c.ts)||0);return d.getMonth()===m&&d.getFullYear()===y});
+ $('#jSum').textContent=cups.length?`${inMonth.length} cup${inMonth.length===1?'':'s'} in ${mName} · ${cups.length} in all`:'';
+ if(!cups.length){L.innerHTML='<div class="empty"><h2>No cups yet</h2><p>Your first one is about two slow minutes away.</p></div>';return}
+ if(!inMonth.length){L.innerHTML=`<div class="empty"><p>No cups in ${esc(mName)}.</p></div>`;return}
+ const seen=new Set();let html='';
+ for(const c of inMonth){const d=new Date(Number(c.ts)||0),dd=d.getDate(),anchor=seen.has(dd)?'':` id="d-${dd}"`;seen.add(dd);
+  html+=`<article class="jc${c.id===S.justSaved?' new':''}" data-id="${esc(c.id)}"${anchor}><div class="jd"><b>${dd}</b><span>${esc(d.toLocaleDateString(undefined,{weekday:'short'}))}</span></div><div><p class="jt">${esc(c.bean)} · ${esc(c.mode)} · ${esc(c.vessel)}${c.milk?' · with milk':''}</p><blockquote>${esc(c.quote)}</blockquote>${c.text?`<p class="jx"><span>${esc((PROMPTS[c.prompt]||PROMPTS.grateful).tag)}</span>${esc(c.text)}</p>`:''}<p class="small">${esc(fmt(Number(c.secs)||0))} of slow · ${esc(c.dose)} g → ${esc(c.water)} g</p><div class="jacts" hidden><button class="jbtn" data-act="edit">${c.text?'Edit note':'Add a note'}</button><button class="jbtn del" data-act="del">Delete</button></div></div><button class="more" aria-label="Options for this cup" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></article>`}
+ L.innerHTML=html}
+/* ---------- edit and delete entries ---------- */
+async function updateCup(id,patch){const c=cups.find(x=>x.id===id);if(!c)return;Object.assign(c,patch);lsSet();if(remote){try{await remote.doc(id).set(Object.assign({},c))}catch(e){}}}
+async function removeCup(id){cups=cups.filter(x=>x.id!==id);lsSet();if(remote){try{await remote.doc(id).delete()}catch(e){}}}
+let pendingDel=null,delFrom=null;
+$('#jList').addEventListener('click',async e=>{const card=e.target.closest('.jc');if(!card)return;const id=card.dataset.id,c=cups.find(x=>x.id===id);if(!c)return;
+ const more=e.target.closest('.more'),act=e.target.closest('[data-act]');
+ if(more){const a=card.querySelector('.jacts'),open=a.hidden;$$('.jc .jacts').forEach(x=>x.hidden=true);$$('.jc .more').forEach(x=>x.setAttribute('aria-expanded','false'));a.hidden=!open;more.setAttribute('aria-expanded',String(open));return}
+ if(!act)return;const k=act.dataset.act;
+ if(k==='edit'){const body=card.querySelector('.jacts').parentNode,jx=body.querySelector('.jx');if(jx)jx.hidden=true;card.querySelector('.jacts').hidden=true;card.querySelector('.more').hidden=true;
+  const kind=PROMPTS[c.prompt]?c.prompt:'note',ed=document.createElement('div');ed.className='jedit';
+  ed.innerHTML=`<label class="jx" for="ed-${esc(id)}"><span>${esc(PROMPTS[kind].tag)}</span></label><textarea id="ed-${esc(id)}" rows="2" maxlength="160"></textarea><div class="jacts"><button class="jbtn" data-act="cancel">Cancel</button><button class="jbtn pri" data-act="save">Save</button></div>`;
+  body.insertBefore(ed,body.querySelector('.small'));const ta=ed.querySelector('textarea');ta.value=c.text||'';ta.focus();return}
+ if(k==='cancel'){renderJournal();return}
+ if(k==='save'){const v=card.querySelector('.jedit textarea').value.trim().slice(0,160);act.disabled=true;await updateCup(id,{text:v,prompt:PROMPTS[c.prompt]?c.prompt:'note'});renderJournal();return}
+ if(k==='del'){pendingDel=id;delFrom=act;$('#delVeil').hidden=false;$('#delNo').focus()}});
+function closeDel(){$('#delVeil').hidden=true;pendingDel=null;if(delFrom&&document.body.contains(delFrom))delFrom.focus()}
+$('#delNo').addEventListener('click',closeDel);
+$('#delYes').addEventListener('click',async()=>{const id=pendingDel;if(!id)return;$('#delYes').disabled=true;await removeCup(id);$('#delYes').disabled=false;$('#delVeil').hidden=true;pendingDel=null;renderJournal()});
+$('#delVeil').addEventListener('click',e=>{if(e.target.id==='delVeil')closeDel()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#delVeil').hidden)closeDel()});
+/* ---------- backup: export and import the journal ---------- */
+function jmsg(m){$('#jMsg').textContent=m}
+$('#jExport').addEventListener('click',async()=>{if(!cups.length){jmsg('There are no cups to back up yet.');return}
+ const name=`slow-pour-journal-${new Date().toISOString().slice(0,10)}.json`,data=JSON.stringify({app:'slow-pour',version:1,exported:new Date().toISOString(),cups},null,1);
+ try{const c=window.claude;if(c&&c.use){const dl=await c.use('downloads');if(dl){try{await dl.save({filename:name,data});jmsg(`Saved ${cups.length} cups to ${name}.`)}catch(e){jmsg('The backup wasn’t saved.')}return}}}catch(e){}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);jmsg(`Saved ${cups.length} cups to your downloads as ${name}.`)}
+ catch(e){jmsg('Couldn’t save the backup on this browser.')}});
+$('#jImport').addEventListener('click',()=>$('#jFile').click());
+$('#jFile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ let parsed;try{parsed=JSON.parse(await f.text())}catch(err){jmsg('That file isn’t a Slow Pour backup.');return}
+ const list=Array.isArray(parsed)?parsed:(parsed&&Array.isArray(parsed.cups)?parsed.cups:null);if(!list){jmsg('That file isn’t a Slow Pour backup.');return}
+ const str=(v,n)=>typeof v==='string'?v.slice(0,n):'',num=v=>Number.isFinite(+v)?+v:0,have=new Set(cups.map(c=>c.id));let added=0;
+ for(const r of list){if(!r||typeof r!=='object')continue;const id=str(r.id,60);if(!/^[A-Za-z0-9_\-.~:@+]+$/.test(id)||have.has(id)||!num(r.ts))continue;
+  const x={id,ts:num(r.ts),bean:str(r.bean,80),mode:r.mode==='iced'?'iced':'hot',vessel:['mug','glass','bottle'].includes(r.vessel)?r.vessel:'mug',dose:num(r.dose),water:num(r.water),secs:num(r.secs),quote:str(r.quote,200),prompt:PROMPTS[r.prompt]?r.prompt:'note',text:str(r.text,160),milk:!!r.milk};
+  cups.push(x);have.add(id);added++;if(remote){try{await remote.doc(id).set(x)}catch(err){}}}
+ cups.sort((a,b)=>b.ts-a.ts);lsSet();renderJournal();jmsg(added?`Imported ${added} cup${added>1?'s':''}.`:'Nothing new to import. Those cups are already here.')});
+$('#jBtn').addEventListener('click',()=>show('journal'));
+$('#jNew').addEventListener('click',()=>show('beans'));
+function goHome(){S.t0=0;S.tEnd=0;setPour(false);setStep('home');show('brew')}
+$('#brand').addEventListener('click',()=>{const midBrew=cur==='brew'&&S.t0>0&&!S.tEnd&&S.step!=='home';
+ if(midBrew){S.paused=true;S.pauseAt=performance.now();up();setPour(false);$('#leaveVeil').hidden=false;$('#leaveNo').focus();return}
+ goHome()});
+$('#leaveNo').addEventListener('click',()=>{$('#leaveVeil').hidden=true;if(S.paused){S.t0+=performance.now()-S.pauseAt;S.paused=false}hold.focus({preventScroll:true})});
+$('#leaveYes').addEventListener('click',()=>{$('#leaveVeil').hidden=true;S.paused=false;goHome()});
+
+setStep('home');
+requestAnimationFrame(loop);
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
